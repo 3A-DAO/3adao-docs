@@ -36,7 +36,7 @@ For OPLAI and OPSAI the page does not state an ISIN, a custodian or a start date
 
 The page lists the tokens whose pool can currently fill a buy. A token whose pool is empty is hidden. A token the page has no description for gets a box that says "This page does not yet carry a description of" that token, with a link to the issuer.
 
-The claims about backing, custody and the prospectus come from the issuer. The page puts them under "What backs it" and "Important disclosures", and the page itself adds: "Collateralization, custody and NAV statements describe how the product is structured. They are not a guarantee of price or return." Treat them the same way. Read the issuer's own documents on [optima.financial](https://optima.financial) before you rely on them.
+The claims about backing, custody and the prospectus come from the issuer. The page puts them under "What backs it" and "Important disclosures". It scopes the reserves: "A live proof of reserve covers Optima's Hyperliquid accounts; KuCoin holdings are not included, and the issuer's terms name no collateral agreement." And it adds: "Custody, reserve and net asset value statements describe how the product is structured. They are not a guarantee of price or return." Treat them the same way. Read the issuer's own documents on [optima.financial](https://optima.financial) before you rely on them.
 
 ## Where the trade happens
 

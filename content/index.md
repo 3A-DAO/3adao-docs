@@ -17,7 +17,7 @@ If you want to buy OPSBTC or OPSSOL:
 1. [What the OPS swap is](/swap/what-is-the-swap): the tokens, the pool price against NAV, and which chains.
 2. [Before you start](/swap/before-you-start): wallet, gas, what you will sign.
 3. [Buy with USDC on Arbitrum](/swap/buy-with-usdc-on-arbitrum): the direct route, through the token's Uniswap pool on Arbitrum (each pool's address is in the swap's [pools feed](https://swap.3adao.org/api/analytics?resource=pools)).
-4. [Buy from another chain](/swap/buy-from-another-chain): one signature and one deposit.
+4. [Buy from another chain](/swap/buy-from-another-chain): one signature and one deposit. Paused at the moment: the page's [cross-chain asset list](https://swap.3adao.org/api/connect?op=tokens) answers "Cross-chain buying is paused".
 5. [Track your buy](/swap/track-your-buy): what each status means, and why EXPIRED is not always final.
 6. [Leftover USDC and sending it back](/swap/leftover-usdc).
 7. [Troubleshooting](/swap/troubleshooting) and [Risks and fees](/swap/risks-and-fees).

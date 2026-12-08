@@ -28,8 +28,8 @@ Check that the address bar says `swap.3adao.org` exactly. Do not use a link from
 | You hold | Use | Guide |
 |---|---|---|
 | USDC on Arbitrum | The direct route | [Buy with USDC on Arbitrum](/swap/buy-with-usdc-on-arbitrum) |
-| A token on another EVM chain (Base, Ethereum and others) | The cross-chain route | [Buy from another chain](/swap/buy-from-another-chain) |
-| A token on Arbitrum that is not USDC | The cross-chain route (the picker marks it "via NEAR Intents") | [Buy from another chain](/swap/buy-from-another-chain) |
+| A token on another EVM chain (Base, Ethereum and others) | The cross-chain route, paused at the moment | [Buy from another chain](/swap/buy-from-another-chain) |
+| A token on Arbitrum that is not USDC | The cross-chain route (the picker marks it "via NEAR Intents"), paused at the moment | [Buy from another chain](/swap/buy-from-another-chain) |
 
 ## Which chains and tokens are accepted
 

@@ -70,5 +70,16 @@ Format: `STATUS` ∈ OPEN | FIX-PLANNED | FIXED | WONTFIX.
   link the withdrawal guide https://3adao.org/blog/withdraw-from-old-3a-vaults and the dated announcement summary
   https://3adao.org/blog/what-changed-at-3a-dao. The home page also links the evidence (Lineascan, DefiLlama API).
 
+### F-008 · The docs offered cross-chain buying while production had it paused · FIXED
+- **Symptom**: `content/index.md:20`, `swap/what-is-the-swap.md:31,60`, `swap/before-you-start.md:31-32`,
+  `swap/faq.md:16` and the llms.txt header in `build.mjs:281-282` presented buying from another chain as available.
+  `swap/buy-from-another-chain.md:14` only said what to do "if the page says" it is paused.
+- **Evidence**: swap.3adao.org has had cross-chain buying off since 2026-11-14 21:42 UTC, on Michal's instruction (the
+  intents session's page for Michal, Engram 94986598). On 8 Dec 2026, `GET https://swap.3adao.org/api/connect?op=tokens`
+  answered 403 `{"error":"cross_chain_paused","message":"Cross-chain buying is paused. Pay with USDC on Arbitrum."}`
+  (3adao-ops-swap `api/connect.ts`, `crossChainBuyOpen`: off on production unless `CROSS_CHAIN_BUY=on`).
+- **Fix**: each place now says the route is paused and links that endpoint. The guide is kept for when it reopens, and
+  sending leftover USDC back still works (the recovery ops are never paused, `api/connect.ts` BUY_OPS).
+
 ---
 _Add new confirmed findings above this line. Cite a `file:line` or ruling for every claim._

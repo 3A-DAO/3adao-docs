@@ -59,5 +59,16 @@ Format: `STATUS` ∈ OPEN | FIX-PLANNED | FIXED | WONTFIX.
 - **Open**: the same post says the RedBelly testnet app and the DAG bridge continue; the RedBelly testnet page is
   archived along with the rest until someone confirms its state.
 
+### F-007 · The archive notice said the vaults closed; they are still deployed and hold collateral · FIXED
+- **Symptom**: the notice on all 52 pages under `content/3a-protocol/` and `content/index.md:31` said "all remaining
+  vaults closed on 30 November 2024". Claims audit run a-20261208T203221 (8 Dec 2026, docs.3adao.org) selected it.
+- **Root cause**: F-006 took the announcement's plan ("On November 30, 2024 / All remaining vaults will be closed")
+  as a fact. On 8 Dec 2026 the Linea VaultFactory `0x65c6FD9B3a2A892096881e28f07c732ed128893E` still returned
+  contract code (`eth_getCode`, rpc.linea.build), and DefiLlama (`api.llama.fi/protocol/3a-dao`, currentChainTvls)
+  still counted collateral: Linea 4,436 USD, Polygon 291 USD.
+- **Fix**: the notice and the home page now say the contracts are still deployed and some still hold collateral, and
+  link the withdrawal guide https://3adao.org/blog/withdraw-from-old-3a-vaults and the dated announcement summary
+  https://3adao.org/blog/what-changed-at-3a-dao. The home page also links the evidence (Lineascan, DefiLlama API).
+
 ---
 _Add new confirmed findings above this line. Cite a `file:line` or ruling for every claim._

@@ -6,13 +6,13 @@ section: Start here
 order: 1
 ---
 
-3A DAO runs the OPS swap at [swap.3adao.org](https://swap.3adao.org), where you can buy OPS tokens, OPSBTC and OPSSOL among them, from your own wallet. The tokens on sale are listed, with their Arbitrum addresses, in the swap's [token list](https://swap.3adao.org/tokenlist.json). 3A DAO also built the 3A borrowing protocol (EURO3, vaults, the Stability Pool and the A3A token), which was phased out in 2024; its source code is public at [3A-DAO/3a-borrowing-protocol](https://github.com/3A-DAO/3a-borrowing-protocol). These docs are written for ordinary users and for AI agents. They say what the software does, including what happens to your money when something goes wrong.
+3A DAO runs the OPS swap at [swap.3adao.org](https://swap.3adao.org), where you can buy OPS tokens from your own wallet. The tokens on sale are listed, with their Arbitrum addresses, in the swap's [token list](https://swap.3adao.org/tokenlist.json). 3A DAO also built the 3A borrowing protocol (EURO3, vaults, the Stability Pool and the A3A token), which was phased out in 2024; its source code is public at [3A-DAO/3a-borrowing-protocol](https://github.com/3A-DAO/3a-borrowing-protocol). These docs are written for ordinary users and for AI agents. They say what the software does, including what happens to your money when something goes wrong.
 
 Nothing here is financial advice. Tokens can lose value, and on-chain transactions cannot be reversed.
 
 ## Start here
 
-If you want to buy OPSBTC or OPSSOL:
+If you want to buy an OPS token:
 
 1. [What the OPS swap is](/swap/what-is-the-swap): the tokens, the pool price against NAV, and which chains.
 2. [Before you start](/swap/before-you-start): wallet, gas, what you will sign.

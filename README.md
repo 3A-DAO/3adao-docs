@@ -4,8 +4,8 @@ Markdown source of truth for **[docs.3adao.org](https://docs.3adao.org)**.
 
 ## What these docs are
 
-- **The OPS swap** at [swap.3adao.org](https://swap.3adao.org): what OPSBTC and OPSSOL are, how to buy them with
-  USDC on Arbitrum or (when that route is open; it is paused on production) with a token from another EVM chain,
+- **The OPS swap** at [swap.3adao.org](https://swap.3adao.org): what the OPS tokens are, how to buy them with
+  USDC on Arbitrum or (when that route is open; it is paused on production) with any other token from an EVM chain,
   what each screen means, and what to do when something goes wrong. The llms.txt header in `build.mjs` says the same.
 - **The 3A borrowing protocol** (archived, phased out in 2024): EURO3, vaults, the Stability Pool, liquidations, the A3A token, contracts and
   audits. These pages were moved here from the old GitBook site and keep its URLs (`/3a-protocol/...`).
@@ -16,6 +16,9 @@ Markdown source of truth for **[docs.3adao.org](https://docs.3adao.org)**.
 
 Edit a file in `content/`, open a pull request, and once it is merged to `main` Vercel rebuilds the site. There is
 exactly one copy of every sentence: the repo. The site is a build artefact.
+
+The repo is public to read. `main` is protected: every change goes through a pull request that 3A DAO approves, and
+direct pushes are refused. Every page links to its source file, an edit link and the issue tracker.
 
 ## Layout
 

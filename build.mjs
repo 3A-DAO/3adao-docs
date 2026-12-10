@@ -23,9 +23,9 @@ const CONTENT = join(ROOT, "content");
 const DIST = join(ROOT, "dist");
 const SITE = "https://docs.3adao.org";
 const REPO = "https://github.com/3A-DAO/3adao-docs";
-// The repo starts private. While it is, links to it would 404 for every reader, so the
-// "source / edit / report" links are left out. Flip this when the repo goes public.
-const REPO_PUBLIC = false;
+// Public since 2026-10-29. Set to false if the repo ever goes private again: the
+// "source / edit / report" links would 404 for every reader.
+const REPO_PUBLIC = true;
 const CHECK = process.argv.includes("--check");
 
 // ---------------------------------------------------------------- frontmatter
@@ -279,7 +279,7 @@ files.set(
   "llms.txt",
   `# 3A DAO Docs\n\n` +
     `> Documentation for 3A DAO: the OPS swap at swap.3adao.org (buy and sell OPS tokens\n` +
-    `> with USDC on Arbitrum; buying from other chains is paused) and the archived docs of\n` +
+    `> with USDC on Arbitrum; buying with any other token is paused) and the archived docs of\n` +
     `> the 3A borrowing protocol (EURO3, vaults, the Stability Pool and the A3A token).\n\n` +
     `Every page below is also available as markdown by appending .md to its path, and is\n` +
     `served as markdown to AI-agent user-agents at the canonical URL.\n\n` +

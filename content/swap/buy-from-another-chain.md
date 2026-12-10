@@ -5,7 +5,7 @@ section: Swap
 order: 13
 ---
 
-With this route you pay with a token on another chain, for example USDC on Base. You sign one message, then you send one deposit from your wallet. NEAR Intents, a service run by Aurora, moves the money to Arbitrum as USDC, swaps it for OPS in the Uniswap pool, and sends the OPS to the address you chose.
+With this route you pay with a token on another chain, for example USDC on Base. You sign one message, then you send one deposit from your wallet. NEAR Intents, a service run by Aurora, moves the money to Arbitrum as USDC. An intermediary account on Arbitrum, derived from your wallet, then swaps the USDC for OPS in the Uniswap pool and sends the OPS to the address you chose.
 
 3A DAO does not run NEAR Intents and the page says it is "not responsible for that service". For a problem with a cross-chain trade the page points you to "Intents support". Read [what happens behind the scenes](#what-happens-behind-the-scenes) before you start.
 

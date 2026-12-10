@@ -45,7 +45,7 @@ Each token trades against USDC in its own Uniswap v3 pool on Arbitrum One. Your 
 | You pay with | Route | Who you trade with |
 |---|---|---|
 | USDC on Arbitrum | Direct. Your wallet swaps against the pool. | The Uniswap pool on Arbitrum |
-| Any other token or chain the page lists | Cross-chain, **paused at the moment** ([Buy from another chain](/swap/buy-from-another-chain)). You sign one message, then send a deposit. | NEAR Intents, a service run by Aurora, which then swaps in the same pool |
+| Any other token or chain the page lists | Cross-chain, **paused at the moment** ([Buy from another chain](/swap/buy-from-another-chain)). You sign one message, then send a deposit. | NEAR Intents, a service run by Aurora, moves the money to Arbitrum. An intermediary account derived from your wallet then swaps in the same pool. |
 
 The page prints one of these two lines under "From (pay with)":
 

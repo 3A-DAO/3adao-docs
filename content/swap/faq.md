@@ -27,7 +27,7 @@ order: 20
 
 **My buy says EXPIRED. Is my money gone?** If you sent nothing, nothing moved. If you sent a deposit, what happens depends on whether its transaction hash was recorded. The page records it when you use its Send button. If you sent by hand, paste the hash into the box on the page. With a recorded hash NEAR Intents keeps trying to complete the buy for up to 7 days after it was created. Without one, EXPIRED is final, and the page tells you to contact NEAR Intents support. See [Track your buy](/swap/track-your-buy).
 
-**Where did my leftover USDC go?** It is in a NEAR Intents account linked to your wallet. You can send it back. See [Leftover USDC](/swap/leftover-usdc).
+**Where did my leftover USDC go?** It is in your intermediary account on Arbitrum. Aurora's Intents Connect derives the intermediary account from your wallet. You can send it back. See [Leftover USDC](/swap/leftover-usdc).
 
 **Why did the page ask me to type the last 4 characters of an address?** The recipient is not your connected wallet. Tokens sent to a wrong address cannot be recovered.
 
@@ -39,7 +39,7 @@ order: 20
 
 **Why is the pool price different from the Optima app price?** The pool price is set by trading in a small pool. The page does not promise they match. Neither price is the NAV. NAV is the whole strategy's value, a total rather than a price per token, and the page shows it as "Strategy value". See [Reading the page](/swap/reading-the-page).
 
-**Does 3A DAO hold my funds?** On the direct route, no. On the cross-chain route your money passes through a NEAR Intents account, run by Aurora, for a short time, and stays there if the swap does not run. 3A DAO does not run it.
+**Does 3A DAO hold my funds?** On the direct route, no. On the cross-chain route your money passes through your intermediary account on Arbitrum for a short time. Your money stays there if the swap does not run. Aurora's Intents Connect derives the intermediary account from your wallet. Only your wallet controls the intermediary account. 3A DAO does not control that account.
 
 **Where can I get help for a cross-chain problem?** The page links to "Intents support". Have your execution id ready.
 

@@ -31,7 +31,7 @@ If the page says "Buying from other chains is paused for now. Pay with USDC on A
     - The fee rows. See [Risks and fees](/swap/risks-and-fees).
     - "Expected time" in seconds.
     - A note about the USDC that will not be swapped. See [Leftover USDC](/swap/leftover-usdc).
-    - In amber: "After you sign, you send the USDC yourself, from your wallet on Base, within 6 minutes. That transfer is a normal Base transaction, so your wallet needs a little ETH on Base to pay its network fee. Check before you sign."
+    - In amber: "After you sign, you send the USDC yourself, from your wallet on Base, within 16 minutes. That transfer is a normal Base transaction, so your wallet needs a little ETH on Base to pay its network fee. Check before you sign."
 11. **Press "Confirm and sign".** The button reads "Check your wallet…" and the page says "Signing… approve the message in your wallet." Your wallet shows a message to sign. There is no gas cost for this. If the review is more than a minute old, the page does not sign. It fetches a new quote and says: "This quote was more than a minute old, so we fetched a fresh one and nothing was signed. The price may have moved: check the figures above, then confirm again."
 12. **Send the deposit.** Only after your signature is accepted does the page show "send the funds", with the exact amount and a deposit address. Send exactly that amount, on that chain, of that token. Two ways:
     - Press the button "Send <amount> <token> from your wallet". Your wallet switches to the origin chain and asks you to confirm one transfer.
@@ -59,7 +59,7 @@ In plain words:
 
 The review screen shows an "Expected time" in seconds, taken from NEAR Intents. In October 2026 one tested buy finished in under two minutes after the deposit. Another, deposited very near its deadline, first read EXPIRED and was completed a couple of minutes later (see [Track your buy](/swap/track-your-buy)). The page's own text says the status changes "usually within a minute or two" after the deposit is seen.
 
-You have a limited window to send the deposit. A quote closes 10 minutes after it is created. The page tells you to send within 6 minutes, because the bridge and the swap must both finish before the buy closes. If your deposit lands after that, it may not buy anything. If it is refunded, the refund goes back to the address of the wallet you signed with, on the network your payment left from. That holds even if the deposit itself was sent from a different wallet. Such a refund can have a fee taken off it: the transaction records of [Aurora's Intents API](https://docs.aurora.dev/intents-deposits/quickstart/api-integration) have a `refundFee` field.
+You have a limited window to send the deposit. A quote closes 20 minutes after it is created. The page tells you to send within 16 minutes, because the bridge and the swap must both finish before the buy closes. If a late deposit is refunded, the refund goes back to the address of the wallet you signed with, on the network your payment left from. That holds even if the deposit itself was sent from a different wallet. Such a refund can have a fee taken off it: the transaction records of [Aurora's Intents API](https://docs.aurora.dev/intents-deposits/quickstart/api-integration) have a `refundFee` field.
 
 ## One buy at a time
 

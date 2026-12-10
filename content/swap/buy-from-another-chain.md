@@ -59,7 +59,7 @@ In plain words:
 
 The review screen shows an "Expected time" in seconds, taken from NEAR Intents. In October 2026 one tested buy finished in under two minutes after the deposit. Another, deposited very near its deadline, first read EXPIRED and was completed a couple of minutes later (see [Track your buy](/swap/track-your-buy)). The page's own text says the status changes "usually within a minute or two" after the deposit is seen.
 
-You have a limited window to send the deposit. A quote closes 10 minutes after it is created. The page tells you to send within 6 minutes, because the bridge and the swap must both finish before the buy closes. A deposit that arrives too late "may buy nothing and stay in your NEAR Intents account on Arbitrum, or be refunded minus fees".
+You have a limited window to send the deposit. A quote closes 10 minutes after it is created. The page tells you to send within 6 minutes, because the bridge and the swap must both finish before the buy closes. If your deposit lands after that, it may not buy anything. It then waits in the NEAR Intents account the page set up for your wallet, or goes back as a refund to your wallet on the chain you paid from.
 
 ## One buy at a time
 

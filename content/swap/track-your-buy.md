@@ -36,7 +36,7 @@ Once the status is final, a button appears. It reads "Buy again" after SUCCESS a
 
 The page gives each buy a deposit window of 20 minutes from when it is created. When the window closes before the bridge has picked up a deposit, the status reads EXPIRED. If you sent nothing, nothing moved.
 
-This is not theory. In one tested buy the deposit landed 33 seconds before the close and the status read EXPIRED at the close. Two minutes later NEAR Intents ran the swap and the status changed to SUCCESS, with the tokens in the buyer's wallet.
+This is not theory. In one tested buy the deposit landed 33 seconds before the close and the status read EXPIRED at the close. Two minutes later the swap ran and the status changed to SUCCESS, with the tokens in the buyer's wallet.
 
 ### What decides whether an EXPIRED buy can still complete
 

@@ -77,7 +77,10 @@ Format: `STATUS` ∈ OPEN | FIX-PLANNED | FIXED | WONTFIX.
   says neither moves one-for-one, and gives equal weight as the target only, because live weights can differ from it (tester, live venue read 2026-11-01: OPLAI notional above account value, OPSAI below
   it). No exposure number on any page. OPLAI and OPSAI pages name no ISIN, custodian or start date. OPSSOL's page gives
   no ISIN code or start date, but its default pitch says "a security with an ISIN" and "held by BitGo", so the docs must
-  not say it names no custodian: `content/swap/what-is-the-swap.md` said so on `main` until this fix. Reserve coverage is described as a condition, never as a list of tokens, so it stays true when
+  not say it names no custodian: `content/swap/what-is-the-swap.md` said so on `main` until this fix. Since swap F24 (swap main 799d0603, 2026-12-10)
+  that pitch no longer says "The assets are controlled by BitGo wallets"; it says "Optima Financial's llms.txt says that
+  deposits and withdrawals go through BitGo wallets." (App.tsx ~239-249), and the docs quote it that way. Never write that
+  BitGo holds the trading positions or is the custodian until Optima's public text says so. Reserve coverage is described as a condition, never as a list of tokens, so it stays true when
   the report changes.
 
 ### F-008 · The archive notice said the vaults closed; they are still deployed and hold collateral · FIXED

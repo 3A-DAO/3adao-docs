@@ -6,7 +6,7 @@ section: Start here
 order: 1
 ---
 
-The OPS swap is at [swap.3adao.org](https://swap.3adao.org). There you can buy OPS tokens from your own wallet. The tokens on sale are listed, with their Arbitrum addresses, in the swap's [token list](https://swap.3adao.org/tokenlist.json). 3A DAO also built the 3A borrowing protocol (EURO3, vaults, the Stability Pool and the A3A token), which was phased out in 2024. The [3a-borrowing-protocol](https://github.com/3A-DAO/3a-borrowing-protocol) README says the repository contains the core smart contracts of the 3A borrowing protocol. The 3a-borrowing-protocol README gives the Business Source License 1.1 as the project's license. These docs are written for ordinary users and for AI agents. They say what the software does, including what happens to your money when something goes wrong.
+On the OPS swap at [swap.3adao.org](https://swap.3adao.org) you can buy OPS tokens from your own wallet. The tokens on sale are listed, with their Arbitrum addresses, in the swap's [token list](https://swap.3adao.org/tokenlist.json). 3A DAO also built the 3A borrowing protocol (EURO3, vaults, the Stability Pool and the A3A token), which was phased out in 2024. The [3a-borrowing-protocol](https://github.com/3A-DAO/3a-borrowing-protocol) README says the repository contains the core smart contracts of the 3A borrowing protocol. The 3a-borrowing-protocol README gives the Business Source License 1.1 as the project's license. These docs are written for ordinary users and for AI agents. They say what the software does, including what happens to your money when something goes wrong.
 
 Nothing here is financial advice. Tokens can lose value, and on-chain transactions cannot be reversed.
 

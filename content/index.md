@@ -17,7 +17,7 @@ If you want to buy an OPS token:
 1. [What the OPS swap is](/swap/what-is-the-swap): the tokens, the pool price against NAV, and which chains.
 2. [Before you start](/swap/before-you-start): wallet, gas, what you will sign.
 3. [Buy with USDC on Arbitrum](/swap/buy-with-usdc-on-arbitrum): the direct route, through the token's Uniswap pool on Arbitrum (each pool's address is in the swap's [pools feed](https://swap.3adao.org/api/analytics?resource=pools)).
-4. [Buy from another chain](/swap/buy-from-another-chain): you sign an intent, then send a deposit, and NEAR Intents bridges it and swaps. Paused at the moment: the swap's [status endpoint](https://swap.3adao.org/api/connect?op=status) reports cross-chain buying paused since 14 November 2026.
+4. [Buy from another chain](/swap/buy-from-another-chain): you sign an intent, then send a deposit, and NEAR Intents carries out the swap. Paused at the moment: the swap's [status endpoint](https://swap.3adao.org/api/connect?op=status) reports cross-chain buying paused since 14 November 2026.
 5. [Track your buy](/swap/track-your-buy): what each status means, and why EXPIRED is not always final.
 6. [Leftover USDC and sending it back](/swap/leftover-usdc).
 7. [Troubleshooting](/swap/troubleshooting) and [Risks and fees](/swap/risks-and-fees).

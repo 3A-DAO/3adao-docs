@@ -69,7 +69,7 @@ NEAR Intents allows one open buy per wallet. A buy you started but did not finis
 
 **"Too little time is left for the bridge and the swap to finish before this buy closes… so don't send now."** Do not send. Wait for it to close and start a new buy.
 
-**You sent the deposit but the status does not change.** Wait. After your deposit is seen the page usually updates within a minute or two. Do not send again. If your wallet sent it, the page says "Sent from your wallet. Don't send it again." A second transfer would buy nothing more and would only be refunded.
+**You sent the deposit but the status does not change.** Wait. After your deposit is seen the page usually updates within a minute or two. Do not send again. If your wallet sent it, the page says "Sent from your wallet. Don't send it again." A second transfer would buy nothing more and would only be refunded, possibly with a fee taken off (see [Risks and fees](/swap/risks-and-fees)).
 
 ## After the deposit
 

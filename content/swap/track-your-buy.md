@@ -25,7 +25,7 @@ The wording below is what the page shows.
 | DEPOSIT_PROCESSING or PROCESSING | "Deposit received. Bridging and swapping now." | Wait. |
 | OPERATION_PENDING or OPERATION_PROCESSING | "NEAR Intents is processing the swap on Arbitrum." | NEAR Intents has the job. This status does not prove the swap is running. |
 | SUCCESS | "Done. The tokens are at your chosen address." | Finished. A "Buy again" button appears. |
-| REFUNDED | "Refunded to where it came from." | Your money went back. |
+| REFUNDED | "Refunded to the wallet you connected, on the chain the funds came from." | Your money went back to the wallet you signed with, even if you sent the deposit from another one. |
 | EXPIRED | See below. | See below. |
 | DEPOSIT_FAILED | "The deposit did not complete, so it was refunded." | |
 | FAILED or OPERATION_FAILED | "This stopped after the funds moved. They are recoverable — see below." | Your USDC is in your NEAR Intents account. Follow [Leftover USDC](/swap/leftover-usdc). |

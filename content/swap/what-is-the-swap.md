@@ -12,18 +12,18 @@ order: 10
 
 ## What the tokens are
 
-The tokens are not all the same kind of product, and two of them move in opposite directions. Check which one you are buying. The page says they are issued by Optima Financial.
+The tokens are not all the same kind of product, and two of them move in opposite directions. Check which one you are buying.
 
-### Momentum strategies: OPSBTC and OPSSOL
+The swap page describes OPS tokens like this: they "track actively managed trading strategies". The single-asset ones check their market-risk indicators daily and can go short, and the AI baskets rebalance monthly. For both, and for the issuer, the page points to Optima Financial's own [llms.txt](https://optima.financial/llms.txt), which describes those rules and names Optima Financial UG (haftungsbeschränkt) in Berlin as the issuer.
 
-The swap page describes these like this: they "track actively managed trading strategies", going long in uptrends and short when momentum turns, decided by a rules-based machine-learning model.
+### Single-asset strategies: OPSBTC and OPSSOL
 
-- **OPSBTC** follows a Bitcoin strategy. The page names it "Enhanced BTC Perp Momentum".
+- **OPSBTC** follows a Bitcoin strategy. The page names it "Enhanced BTC Long Short Momentum", as Optima's own portfolio page does.
 - **OPSSOL** follows a Solana strategy. The page names it "Enhanced SOL Long Short Momentum".
 
 ### AI stock baskets: OPLAI and OPSAI
 
-These are not momentum strategies. Each is a rule-based basket of AI infrastructure stocks, built from equity perpetuals listed on Hyperliquid, and the page says the hyperscalers are deliberately left out.
+These are not single-asset strategies. Each is a rule-based basket of AI infrastructure stocks, built from equity perpetuals listed on Hyperliquid, and the page says the hyperscalers are deliberately left out.
 
 - **OPLAI** moves with the basket. When these stocks rise the token rises, and when they fall it falls. It does not rotate to shorts. The page names it "Optima AI Stocks Bull".
 - **OPSAI** moves against the basket. "It gains when these stocks fall and loses when they rise, though not one-for-one, so a rally in AI stocks is a loss here." The page adds that its exposure "is set by the strategy and can change". The page names it "Optima AI Stocks Bear".

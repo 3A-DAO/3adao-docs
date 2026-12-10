@@ -60,7 +60,7 @@ In plain words:
 
 The review screen shows an "Expected time" in seconds, taken from NEAR Intents. In October 2026 one tested buy finished in under two minutes after the deposit. Another, deposited very near its deadline, first read EXPIRED and was completed a couple of minutes later (see [Track your buy](/swap/track-your-buy)). The page's own text says the status changes "usually within a minute or two" after the deposit is seen.
 
-You have a limited window to send the deposit. The page asks NEAR Intents for a deposit window of 20 minutes from when the buy is created. The page tells you to send within 16 minutes, because the bridge and the swap must both finish before the buy closes. A deposit that arrives too late "may buy nothing and stay in your NEAR Intents account on Arbitrum, or be refunded minus fees".
+You have a limited window to send the deposit. A quote closes 20 minutes after it is created. The page tells you to send within 16 minutes, because the bridge and the swap must both finish before the buy closes. If a late deposit is refunded, the refund goes back to the address of the wallet you signed with, on the network your payment left from. That holds even if the deposit itself was sent from a different wallet. Such a refund can have a fee taken off it: the transaction records of [Aurora's Intents API](https://docs.aurora.dev/intents-deposits/quickstart/api-integration) have a `refundFee` field.
 
 ## One buy at a time
 

@@ -17,7 +17,7 @@ Start with the message on the page. Find it below. In every case: if your wallet
 
 **"Trading is unavailable right now".** The pool list came back empty. The page will not guess a price. Press "Try again" later. Contracts and reserves shown on the page are not affected.
 
-**"Buying with any token other than USDC on Arbitrum is paused for now. Pay with USDC on Arbitrum."** The cross-chain route is switched off. Use [the direct route](/swap/buy-with-usdc-on-arbitrum). Recovery of money already in a NEAR Intents account still works.
+**"Buying with any token other than USDC on Arbitrum is paused for now. Pay with USDC on Arbitrum."** The cross-chain route is switched off. Use [the direct route](/swap/buy-with-usdc-on-arbitrum). Recovery of money already in your intermediary account still works.
 
 **"NEAR Intents is not quoting payments from <chain> with this token right now."** The chain or token has no route at the moment. Nothing was created. Try another token or chain. The page names Base and Ethereum as the most reliable, or pay with USDC on Arbitrum. A chain that worked yesterday can stop.
 
@@ -76,7 +76,7 @@ NEAR Intents allows one open buy per wallet. A buy you started but did not finis
 ## After the deposit
 
 - **EXPIRED:** it is not always final. See [Track your buy](/swap/track-your-buy).
-- **FAILED or OPERATION_FAILED:** the USDC is in your NEAR Intents account. See [Leftover USDC](/swap/leftover-usdc).
+- **FAILED or OPERATION_FAILED:** the USDC is in your intermediary account. See [Leftover USDC](/swap/leftover-usdc).
 - **Stuck at "NEAR Intents is processing the swap on Arbitrum":** wait. After a long time the page says "This is taking longer than expected" and shows your id. The USDC is in your account and can be sent back once the trade has finished.
 - **"Send it back to my wallet" is missing or says "A trade from this wallet is still in progress":** an older trade is still open. EXPIRED buys count as open for 20 minutes.
 - **"After the network fee, too little is left to be worth sending.":** the leftover is too small to recover.

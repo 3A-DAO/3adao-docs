@@ -56,7 +56,7 @@ Gas is separate from the price of the tokens. Keep a little of the right coin in
 | Cross-chain buy: deposit | A plain transfer of your token on the origin chain | Yes, on the origin chain |
 | Sending leftover USDC back | One message signature | No |
 
-The message signature in the cross-chain route is not readable as amounts. It authorises your NEAR Intents account to run prepared transactions for you. The page checks the message before it asks your wallet to sign. It refuses anything that is not for your wallet or that carries more actions than the buy has steps. It cannot show you the amount or the recipient inside the message, so check those on the review screen before you press "Confirm and sign".
+The message signature in the cross-chain route is not readable as amounts. It authorises your intermediary account on Arbitrum to run prepared transactions for you. The page checks the message before it asks your wallet to sign. It refuses anything that is not for your wallet or that carries more actions than the buy has steps. It cannot show you the amount or the recipient inside the message, so check those on the review screen before you press "Confirm and sign".
 
 ## The recipient
 

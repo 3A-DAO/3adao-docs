@@ -28,7 +28,7 @@ The wording below is what the page shows.
 | REFUNDED | "Refunded to the wallet you connected, on the chain the funds came from." | Your money went back to the wallet you signed with, even if you sent the deposit from another one. |
 | EXPIRED | See below. | See below. |
 | DEPOSIT_FAILED | "The deposit did not complete, so it was refunded." | |
-| FAILED or OPERATION_FAILED | "This stopped after the funds moved. They are recoverable — see below." | Your USDC is in your NEAR Intents account. Follow [Leftover USDC](/swap/leftover-usdc). |
+| FAILED or OPERATION_FAILED | "This stopped after the funds moved. They are recoverable — see below." | Your USDC is in your intermediary account. Follow [Leftover USDC](/swap/leftover-usdc). |
 
 Once the status is final, a button appears. It reads "Buy again" after SUCCESS and "Start over" after anything else.
 
@@ -51,7 +51,7 @@ What the page then says depends on what it knows:
 - **Hash recorded only after the close:** the page says "it is not known whether NEAR Intents still picks up a hash recorded after the close", and to contact NEAR Intents support if the buy hasn't completed by that date.
 - **No hash recorded:** "The deposit window closed and no deposit transaction was recorded for this buy, so it is over. If you sent nothing, nothing moved." If you did send it, the page asks you to paste the hash into the box and contact NEAR Intents support with the execution id and that hash.
 
-In "Your activity" the page cannot tell whether a hash was recorded, so it states the rule instead and adds that "“Send it back to my wallet” under “Your activity”" returns USDC that reached your NEAR Intents account without being swapped.
+In "Your activity" the page cannot tell whether a hash was recorded, so it states the rule instead and adds that "“Send it back to my wallet” under “Your activity”" returns USDC that reached your intermediary account on Arbitrum without being swapped.
 
 For 20 minutes after the close, the page still treats an EXPIRED buy as open. It keeps checking, and it does not offer to send leftover USDC back, because that could race the swap for the same money. Do not conclude a buy failed the moment it reads EXPIRED.
 
@@ -61,14 +61,14 @@ If you never sent a deposit, EXPIRED is final and nothing is owed. In one tested
 
 If the swap stays at OPERATION_PENDING or OPERATION_PROCESSING for more than five times the "Expected time" after your deposit was seen, the page says:
 
-"NEAR Intents is processing the swap on Arbitrum. This is taking longer than expected. Until the swap runs, your USDC is held in your NEAR Intents account on Arbitrum; you can see it under “Your activity” below."
+"NEAR Intents is processing the swap on Arbitrum. This is taking longer than expected. Until the swap runs, your USDC is held in your intermediary account on Arbitrum. Aurora's Intents Connect derives that account from your wallet. Only your wallet controls it. You can see it under “Your activity” below."
 
 and "Nothing more is needed from you now. This page keeps checking." and your execution id. You do not need to send anything again. A buy has stayed in this state for 48 minutes and then failed. In that case the USDC was still in the account and could be sent back.
 
-If the status ends at FAILED or OPERATION_FAILED the page shows: "The USDC is in your NEAR Intents account on Arbitrum, which only your wallet can authorise. Send it back to your wallet under “Your activity” below."
+If the status ends at FAILED or OPERATION_FAILED the page shows: "The USDC is in your intermediary account on Arbitrum, which only your wallet can authorise. Send it back to your wallet under “Your activity” below."
 
 ## In "Your activity"
 
-Each past buy shows the route, the time, the status in words, its id and, when it stopped after the money moved, the account that holds it. Only SUCCESS is shown in green. A heading above them reads "One trade stopped after the funds moved." when that applies, and explains: "The money is not lost and it is not ours. It is sitting in your own intents account — an address derived from your wallet, which only you can authorise."
+Each past buy shows the route, the time, the status in words, its id and, when it stopped after the money moved, the account that holds it. Only SUCCESS is shown in green. A heading above them reads "One trade stopped after the funds moved." when that applies, and explains: "The money is not lost and it is not ours. It is sitting in your own intermediary account — an address derived from your wallet, which only you can authorise."
 
 Press "refresh" in that box if a new buy is missing.

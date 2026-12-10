@@ -16,7 +16,7 @@ Before you start, read [Before you start](/swap/before-you-start). You need the 
 > answered "Cross-chain buying is paused. Pay with USDC on Arbitrum.", and the trade panel says "Buying with any token
 > other than USDC on Arbitrum is paused for now. Pay with USDC on Arbitrum." Use
 > [the direct route](/swap/buy-with-usdc-on-arbitrum). This guide describes the route for when it opens again. If an
-> earlier cross-chain buy left USDC in your NEAR Intents account, sending it back still works: see
+> earlier cross-chain buy left USDC in your intermediary account, sending it back still works: see
 > [Leftover USDC and sending it back](/swap/leftover-usdc).
 
 ## Steps
@@ -49,14 +49,14 @@ The deposit address is for this one transfer. Send it by the time shown ("Send i
 
 ## Why the page shows the deposit address only after you sign
 
-Your signature is what allows your NEAR Intents account to run the swap. A deposit that arrives with no signature has nothing authorised to act on it. That is why the address stays hidden until the signature is accepted. If your wallet declines the signature the page says: "Your wallet declined the signature, so nothing can receive funds. Sign again when ready." Never send money to an address from another source that claims to be for this buy.
+Your signature is what allows your intermediary account to run the swap. A deposit that arrives with no signature has nothing authorised to act on it. That is why the address stays hidden until the signature is accepted. If your wallet declines the signature the page says: "Your wallet declined the signature, so nothing can receive funds. Sign again when ready." Never send money to an address from another source that claims to be for this buy.
 
 ## What happens behind the scenes
 
 In plain words:
 
 1. **Test runs.** When you press "Review" the page asks NEAR Intents for quotes without creating anything. It works out the fee and how much USDC can safely be swapped. It makes a second check with the real numbers and, if the quote moved, a small re-size.
-2. **Your NEAR Intents account.** Every wallet has an account on Arbitrum that NEAR Intents runs for it. The page calls it "the NEAR Intents account linked to your wallet". Only your wallet can authorise anything in it.
+2. **Your intermediary account.** Aurora's Intents Connect derives an account on Arbitrum from your wallet. The page calls it "your intermediary account". Only your wallet controls the intermediary account. [Aurora's Intents Connect docs](https://docs.aurora.dev/intents-connect/deep-dive/intermediary-accounts) describe the intermediary account.
 3. **The steps.** The buy is a list of steps for that account: approve USDC for the swap, swap USDC for OPS in the pool and send the OPS to your recipient, then one fee step added by NEAR Intents. The page checks the list before it asks for your signature. It refuses anything that is not exactly the buy you reviewed plus one fee step.
 4. **Your signature** authorises those steps.
 5. **Your deposit** goes to a deposit address on the origin chain. NEAR Intents sees it and bridges it to USDC on Arbitrum, into your account.

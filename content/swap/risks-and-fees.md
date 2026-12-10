@@ -15,7 +15,7 @@ This is not financial advice. Tokens can lose value. Transactions on a blockchai
 
 1. You sign a message. Nothing moves yet.
 2. You send the deposit from your wallet on the origin chain. From here the money is handled by NEAR Intents, not by your wallet.
-3. It is bridged to USDC on Arbitrum into a NEAR Intents account linked to your wallet. Only your wallet can authorise what that account does.
+3. It is bridged to USDC on Arbitrum into your intermediary account. Aurora's Intents Connect derives the intermediary account from your wallet. Only your wallet can authorise what that account does.
 4. If everything works, the swap runs and the OPS goes to your recipient.
 
 If the swap does not run, the USDC stays in that account until you send it back. This can happen after the bridge has already worked: the money arrives on Arbitrum, the swap step fails inside NEAR Intents, and the USDC waits in the account. That is what "Send it back to my wallet" is for. Do not read "recoverable" as "free": sending back costs a fee, and a very small balance cannot be recovered. See [Leftover USDC](/swap/leftover-usdc).
@@ -47,7 +47,7 @@ If the swap does not run, the USDC stays in that account until you send it back.
 | Origin chain gas | Cross-chain, for your deposit. |
 | Bridge cost | Cross-chain, taken from your amount. |
 | NEAR Intents network fee in USDC | Cross-chain, one fee step in the buy. |
-| The leftover | Cross-chain, up to about 1% of the buy may stay in your NEAR Intents account. It is yours, but it costs another fee to bring back. |
+| The leftover | Cross-chain, up to about 1% of the buy may stay in your intermediary account. It is yours, but it costs another fee to bring back. |
 | Price impact | Every trade. Larger trades pay more. |
 
 The page shows each of these before you sign. See [Reading the page](/swap/reading-the-page) for who gets each fee. The swap page itself adds no payment step of its own to the buy. The steps it builds are an approval, the swap and NEAR Intents' fee, and the page refuses to sign anything else.

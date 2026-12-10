@@ -13,7 +13,7 @@ Do these checks first. Most stuck buys come from skipping one of them.
 - **On a phone:** open the swap inside your wallet's own browser. The page says MetaMask, Rainbow and Coinbase Wallet all have one.
 - If the page shows "No wallet detected in this browser.", it cannot find a wallet. Fix that first.
 
-The swap connects to a browser wallet. You do not need an account, and the page says there is "No account, no minimum, no lock-up". Cross-chain buys are covered below.
+The swap connects to a browser wallet. There is nothing to sign up for: the page says "No sign-up." Paying with USDC on Arbitrum involves no other account. Paying with any other token goes through NEAR Intents, which keeps an account on Arbitrum for your wallet and can set a minimum amount. Cross-chain buys are covered below.
 
 You can look at prices, the chart and a quote without connecting. The page says: "Quotes are test runs: nothing is created and no funds move. A wallet is needed only to Review and buy."
 

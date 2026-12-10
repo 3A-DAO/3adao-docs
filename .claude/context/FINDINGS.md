@@ -80,5 +80,27 @@ Format: `STATUS` ∈ OPEN | FIX-PLANNED | FIXED | WONTFIX.
   not say it names no custodian: `content/swap/what-is-the-swap.md` said so on `main` until this fix. Reserve coverage is described as a condition, never as a list of tokens, so it stays true when
   the report changes.
 
+### F-008 · The archive notice said the vaults closed; they are still deployed and hold collateral · FIXED
+- **Symptom**: the notice on all 52 pages under `content/3a-protocol/` and `content/index.md:31` said "all remaining
+  vaults closed on 30 November 2024". Claims audit run a-20261208T203221 (8 Dec 2026, docs.3adao.org) selected it.
+- **Root cause**: F-006 took the announcement's plan ("On November 30, 2024 / All remaining vaults will be closed")
+  as a fact. On 8 Dec 2026 the Linea VaultFactory `0x65c6FD9B3a2A892096881e28f07c732ed128893E` still returned
+  contract code (`eth_getCode`, rpc.linea.build), and DefiLlama (`api.llama.fi/protocol/3a-dao`, currentChainTvls)
+  still counted collateral: Linea 4,436 USD, Polygon 291 USD.
+- **Fix**: the notice and the home page now say the contracts are still deployed and some still hold collateral, and
+  link the withdrawal guide https://3adao.org/blog/withdraw-from-old-3a-vaults and the dated announcement summary
+  https://3adao.org/blog/what-changed-at-3a-dao. The home page also links the evidence (Lineascan, DefiLlama API).
+
+### F-009 · The docs offered cross-chain buying while production had it paused · FIXED
+- **Symptom**: `content/index.md:20`, `swap/what-is-the-swap.md:31,60`, `swap/before-you-start.md:31-32`,
+  `swap/faq.md:16` and the llms.txt header in `build.mjs:281-282` presented buying from another chain as available.
+  `swap/buy-from-another-chain.md:14` only said what to do "if the page says" it is paused.
+- **Evidence**: swap.3adao.org has had cross-chain buying off since 2026-11-14 21:42 UTC, on Michal's instruction (the
+  intents session's page for Michal, Engram 94986598). On 8 Dec 2026, `GET https://swap.3adao.org/api/connect?op=tokens`
+  answered 403 `{"error":"cross_chain_paused","message":"Cross-chain buying is paused. Pay with USDC on Arbitrum."}`
+  (3adao-ops-swap `api/connect.ts`, `crossChainBuyOpen`: off on production unless `CROSS_CHAIN_BUY=on`).
+- **Fix**: each place now says the route is paused and links that endpoint. The guide is kept for when it reopens, and
+  sending leftover USDC back still works (the recovery ops are never paused, `api/connect.ts` BUY_OPS).
+
 ---
 _Add new confirmed findings above this line. Cite a `file:line` or ruling for every claim._

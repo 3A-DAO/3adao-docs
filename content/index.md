@@ -6,7 +6,7 @@ section: Start here
 order: 1
 ---
 
-3A DAO runs the OPS swap at [swap.3adao.org](https://swap.3adao.org), where you can buy OPS tokens from your own wallet. It also built the 3A borrowing protocol (EURO3, vaults, the Stability Pool and the A3A token), which was phased out in 2024. These docs are written for ordinary users and for AI agents. They say what the software does, including what happens to your money when something goes wrong.
+3A DAO runs the OPS swap at [swap.3adao.org](https://swap.3adao.org), where you can buy OPS tokens from your own wallet. The tokens on sale are listed, with their Arbitrum addresses, in the swap's [token list](https://swap.3adao.org/tokenlist.json). 3A DAO also built the 3A borrowing protocol (EURO3, vaults, the Stability Pool and the A3A token), which was phased out in 2024; its source code is public at [3A-DAO/3a-borrowing-protocol](https://github.com/3A-DAO/3a-borrowing-protocol). These docs are written for ordinary users and for AI agents. They say what the software does, including what happens to your money when something goes wrong.
 
 Nothing here is financial advice. Tokens can lose value, and on-chain transactions cannot be reversed.
 
@@ -16,8 +16,8 @@ If you want to buy an OPS token:
 
 1. [What the OPS swap is](/swap/what-is-the-swap): the tokens, the pool price against NAV, and which chains.
 2. [Before you start](/swap/before-you-start): wallet, gas, what you will sign.
-3. [Buy with USDC on Arbitrum](/swap/buy-with-usdc-on-arbitrum): the direct route.
-4. [Buy from another chain](/swap/buy-from-another-chain): one signature and one deposit.
+3. [Buy with USDC on Arbitrum](/swap/buy-with-usdc-on-arbitrum): the direct route, through the token's Uniswap pool on Arbitrum (each pool's address is in the swap's [pools feed](https://swap.3adao.org/api/analytics?resource=pools)).
+4. [Buy from another chain](/swap/buy-from-another-chain): one signature and one deposit. Paused at the moment: the page's [cross-chain asset list](https://swap.3adao.org/api/connect?op=tokens) answers "Cross-chain buying is paused".
 5. [Track your buy](/swap/track-your-buy): what each status means, and why EXPIRED is not always final.
 6. [Leftover USDC and sending it back](/swap/leftover-usdc).
 7. [Troubleshooting](/swap/troubleshooting) and [Risks and fees](/swap/risks-and-fees).
@@ -28,8 +28,13 @@ If your wallet shows a security warning on any page that asks you to connect or 
 
 ## The 3A protocol (archived)
 
-The 3A lending protocol and EURO3 on Linea and Polygon were phased out in 2024, and the last vaults closed on
-30 November 2024 ([announcement](https://medium.com/@3aDAO/phasing-out-euro3-lending-f5869a3498a8)). Its
+On 30 September 2024 3A DAO announced the phase-out of the 3A lending protocol and EURO3 on Linea and Polygon
+([announcement](https://medium.com/@3aDAO/phasing-out-euro3-lending-f5869a3498a8); its dates, quoted, in
+[What changed at 3A DAO](https://3adao.org/blog/what-changed-at-3a-dao)). It set 30 November 2024 for closing the
+remaining vaults. The vault contracts are still deployed, though, and some still hold collateral: see the
+[VaultFactory on Lineascan](https://lineascan.build/address/0x65c6FD9B3a2A892096881e28f07c732ed128893E), DefiLlama's
+[figures for 3A DAO](https://api.llama.fi/protocol/3a-dao), and
+[how to withdraw your collateral](https://3adao.org/blog/withdraw-from-old-3a-vaults). The protocol's
 documentation is kept for reference: EURO3, vaults, the Stability Pool, liquidations, the A3A token, contracts and
 audits start at [Welcome to 3A](/3a-protocol/welcome-to-3a).
 

@@ -15,7 +15,7 @@ order: 20
 
 **Can I pay from Bitcoin, Solana or another non-EVM chain?** The page lists some. These guides cover EVM only, and only EVM has been verified end to end. For Tron, Stellar and TON the page says paying from there isn't supported yet.
 
-**Which chains can I pay from?** The list is loaded live and changes. See [Before you start](/swap/before-you-start). Base and Ethereum are the ones the page calls the most reliable.
+**Which chains can I pay from?** At the moment only Arbitrum, with USDC: buying with any other token, on Arbitrum or another chain, is paused (see [Buy from another chain](/swap/buy-from-another-chain)). When it is open, the list is loaded live and changes. See [Before you start](/swap/before-you-start). Base and Ethereum are the ones the page calls the most reliable.
 
 **How many signatures do I need?** Direct route: two wallet transactions, an approval and the swap. Cross-chain: one message signature, then one deposit transfer. Sending leftover USDC back: one message signature.
 

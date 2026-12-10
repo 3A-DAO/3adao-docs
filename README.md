@@ -5,9 +5,9 @@ Markdown source of truth for **[docs.3adao.org](https://docs.3adao.org)**.
 ## What these docs are
 
 - **The OPS swap** at [swap.3adao.org](https://swap.3adao.org): what the OPS tokens are, how to buy them with
-  USDC on Arbitrum or with a token from another EVM chain, what each screen means, and what to do when something
-  goes wrong.
-- **The 3A borrowing protocol**: EURO3, vaults, the Stability Pool, liquidations, the A3A token, contracts and
+  USDC on Arbitrum or (when that route is open; it is paused on production) with any other token from an EVM chain,
+  what each screen means, and what to do when something goes wrong. The llms.txt header in `build.mjs` says the same.
+- **The 3A borrowing protocol** (archived, phased out in 2024): EURO3, vaults, the Stability Pool, liquidations, the A3A token, contracts and
   audits. These pages were moved here from the old GitBook site and keep its URLs (`/3a-protocol/...`).
   `vercel.json` redirects `/3a-protocol` to its welcome page, and the unprefixed GitBook paths
   (`/protocol-documentation/...` and the other top-level sections) to their `/3a-protocol/...` page.

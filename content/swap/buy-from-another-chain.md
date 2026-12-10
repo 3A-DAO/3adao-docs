@@ -11,7 +11,13 @@ With this route you pay with a token on another chain, for example USDC on Base.
 
 Before you start, read [Before you start](/swap/before-you-start). You need the origin token, and a little of that chain's gas coin in the same wallet. If your wallet shows a security warning at any point, stop and contact 3A DAO.
 
-If the page says "Buying with any token other than USDC on Arbitrum is paused for now. Pay with USDC on Arbitrum.", this route is switched off at the moment. Use [the direct route](/swap/buy-with-usdc-on-arbitrum).
+> **Paused.** Cross-chain buying is switched off on swap.3adao.org. When we checked on 10 December 2026, the page's
+> cross-chain asset list ([swap.3adao.org/api/connect?op=tokens](https://swap.3adao.org/api/connect?op=tokens))
+> answered "Cross-chain buying is paused. Pay with USDC on Arbitrum.", and the trade panel says "Buying with any token
+> other than USDC on Arbitrum is paused for now. Pay with USDC on Arbitrum." Use
+> [the direct route](/swap/buy-with-usdc-on-arbitrum). This guide describes the route for when it opens again. If an
+> earlier cross-chain buy left USDC in your NEAR Intents account, sending it back still works: see
+> [Leftover USDC and sending it back](/swap/leftover-usdc).
 
 ## Steps
 

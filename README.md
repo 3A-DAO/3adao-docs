@@ -4,7 +4,7 @@ Markdown source of truth for **[docs.3adao.org](https://docs.3adao.org)**.
 
 ## What these docs are
 
-- **The OPS swap** at [swap.3adao.org](https://swap.3adao.org): what OPSBTC and OPSSOL are, how to buy them with
+- **The OPS swap** at [swap.3adao.org](https://swap.3adao.org): what the OPS tokens are, how to buy them with
   USDC on Arbitrum or with a token from another EVM chain, what each screen means, and what to do when something
   goes wrong.
 - **The 3A borrowing protocol**: EURO3, vaults, the Stability Pool, liquidations, the A3A token, contracts and
@@ -16,6 +16,9 @@ Markdown source of truth for **[docs.3adao.org](https://docs.3adao.org)**.
 
 Edit a file in `content/`, open a pull request, and once it is merged to `main` Vercel rebuilds the site. There is
 exactly one copy of every sentence: the repo. The site is a build artefact.
+
+The repo is public to read. `main` is protected: every change goes through a pull request that 3A DAO approves, and
+direct pushes are refused. Every page links to its source file, an edit link and the issue tracker.
 
 ## Layout
 

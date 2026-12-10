@@ -1,6 +1,6 @@
 ---
 title: Buy from another chain
-description: How to buy OPSBTC or OPSSOL with a token on another chain using one signature and one deposit, what happens behind the scenes, and how long it takes.
+description: How to buy an OPS token with a token on another chain using one signature and one deposit, what happens behind the scenes, and how long it takes.
 section: Swap
 order: 13
 ---
@@ -36,13 +36,14 @@ If the page says "Buying from other chains is paused for now. Pay with USDC on A
 12. **Send the deposit.** Only after your signature is accepted does the page show "send the funds", with the exact amount and a deposit address. Send exactly that amount, on that chain, of that token. Two ways:
     - Press the button "Send <amount> <token> from your wallet". Your wallet switches to the origin chain and asks you to confirm one transfer.
     - Or copy the address with "Copy" and send it yourself. The page also prints the token's contract on that chain. Many chains have two tokens with the same name, so check it.
-13. **Wait.** After the transfer the page says "Sent from your wallet. Don't send it again." and shows the status. See [Track your buy](/swap/track-your-buy).
+13. **If you sent it yourself, paste the transaction hash.** Under the address the page asks: "Already sent it? Paste the transaction hash, so NEAR Intents can match your deposit to this buy." Do this. If the buy reaches EXPIRED, NEAR Intents keeps trying to complete it only when the hash was recorded. When you use the Send button the page records the hash for you. See [Track your buy](/swap/track-your-buy#expired-is-not-always-final).
+14. **Wait.** After the transfer the page says "Sent from your wallet. Don't send it again." and shows the status. See [Track your buy](/swap/track-your-buy).
 
 The deposit address is for this one transfer. Send it by the time shown ("Send it by 12:34 UTC"). The page counts that time down and, near the end, says "too late — do not send". Do not send after that.
 
 ## Why the page shows the deposit address only after you sign
 
-Your signature is what allows your NEAR Intents account to run the swap. A deposit that arrives with no signature has nothing authorised to act on it. That is why the address stays hidden until the signature is accepted. If your wallet declines the signature the page says: "You declined the signature, so nothing can receive funds. Sign again when ready." Never send money to an address from another source that claims to be for this buy.
+Your signature is what allows your NEAR Intents account to run the swap. A deposit that arrives with no signature has nothing authorised to act on it. That is why the address stays hidden until the signature is accepted. If your wallet declines the signature the page says: "Your wallet declined the signature, so nothing can receive funds. Sign again when ready." Never send money to an address from another source that claims to be for this buy.
 
 ## What happens behind the scenes
 

@@ -12,7 +12,7 @@ order: 10
 
 ## What OPSBTC and OPSSOL are
 
-The swap page describes OPS tokens like this: they "track actively managed trading strategies", going long in uptrends and short when momentum turns, decided by a rules-based machine-learning model. For the issuer, the page points to Optima Financial's own [llms.txt](https://optima.financial/llms.txt), which names Optima Financial UG (haftungsbeschränkt) in Berlin.
+The swap page describes OPS tokens like this: they "track actively managed trading strategies", going long in uptrends and short when momentum turns, decided once a day from the strategy's market-risk indicators. For that daily check and for the issuer, the page points to Optima Financial's own [llms.txt](https://optima.financial/llms.txt), which describes the check and names Optima Financial UG (haftungsbeschränkt) in Berlin as the issuer.
 
 - **OPSBTC** follows a Bitcoin strategy. The page names it "Enhanced BTC Long Short Momentum", as Optima's own portfolio page does.
 - **OPSSOL** follows a Solana strategy. The page names it "Enhanced SOL Long Short Momentum". For OPSSOL the page does not state an ISIN, a custodian or a start date, and it sends you to optima.financial for the terms.

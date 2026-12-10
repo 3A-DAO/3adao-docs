@@ -17,7 +17,7 @@ Start with the message on the page. Find it below. In every case: if your wallet
 
 **"Trading is unavailable right now".** The pool list came back empty. The page will not guess a price. Press "Try again" later. Contracts and reserves shown on the page are not affected.
 
-**"Buying from other chains is paused for now. Pay with USDC on Arbitrum."** The cross-chain route is switched off. Use [the direct route](/swap/buy-with-usdc-on-arbitrum). Recovery of money already in a NEAR Intents account still works.
+**"Buying with any token other than USDC on Arbitrum is paused for now. Pay with USDC on Arbitrum."** The cross-chain route is switched off. Use [the direct route](/swap/buy-with-usdc-on-arbitrum). Recovery of money already in a NEAR Intents account still works.
 
 **"NEAR Intents is not quoting payments from <chain> with this token right now."** The chain or token has no route at the moment. Nothing was created. Try another token or chain. The page names Base and Ethereum as the most reliable, or pay with USDC on Arbitrum. A chain that worked yesterday can stop.
 

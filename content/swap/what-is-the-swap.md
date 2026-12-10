@@ -32,7 +32,7 @@ Neither token should be read as moving one-for-one with the basket. A move can b
 
 ### What the page does and does not state
 
-For OPLAI and OPSAI the page does not state an ISIN, a custodian or a start date. For OPSSOL it gives no ISIN code or start date, though its pitch calls the token "a security with an ISIN" and says "The assets are controlled by BitGo wallets, executing rule-based strategies." For all three, the page sends you to optima.financial for the terms.
+For OPLAI and OPSAI the page does not state an ISIN, a custodian or a start date. For OPSSOL it gives no ISIN code or start date, though its pitch calls the token "a security with an ISIN" and says "Optima Financial's llms.txt says that deposits and withdrawals go through BitGo wallets." For all three, the page sends you to optima.financial for the terms.
 
 The page lists the tokens whose pool can currently fill a buy. A token whose pool is empty is hidden. A token the page has no description for gets a box that says "This page does not yet carry a description of" that token, with a link to the issuer.
 

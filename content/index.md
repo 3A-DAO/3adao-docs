@@ -38,6 +38,17 @@ remaining vaults. The vault contracts are still deployed, though, and some still
 documentation is kept for reference: EURO3, vaults, the Stability Pool, liquidations, the A3A token, contracts and
 audits start at [Welcome to 3A](/3a-protocol/welcome-to-3a).
 
+## Checked against its evidence
+
+On 10 December 2026 a public claims audit (OneDroid Indie) checked the claims below against their evidence. Each link
+is a signed record anyone can verify.
+
+- The README says the repository contains the core smart contracts of the 3A borrowing protocol: [record](https://onedroid.ai/evidence/r/4f3e28555676caec946a9118ee11b4df4f89274b48f446f4c4b5ea52facb60de).
+- The README gives the Business Source License 1.1 as the project's license: [record](https://onedroid.ai/evidence/r/28ec2fa26a46bf6027f28775d420bd400cae57ae51b458643ce42e8d230fb45d).
+- Buying with USDC on Arbitrum goes through the token's Uniswap pool on Arbitrum: [record](https://onedroid.ai/evidence/r/b6130faa13b13bf647fed9bffd3748b35811fd46eb0b98251165e485044fe13d).
+- Cross-chain buying is paused since 14 November 2026: [record](https://onedroid.ai/evidence/r/16eaa68c61b79b7adb23ec72ba322fac8f5adaee2225431f2f1a3fa3d7b3758a), and the same claim on the swap's own page: [record](https://onedroid.ai/evidence/r/eb4dc782b94e0c14ef464811da503a2158c97c655f103a7159c8b9071a829152).
+- The token list gives the tokens on sale with their Arbitrum addresses: [quote check](https://onedroid.ai/evidence/r/a40364af70e23f380179161e3f737ea863d7e4039c29e905ea1144e9b73bfa9b). The token list changed while the audit ran, so no model judge read it.
+
 ## For AI agents
 
 Every page here is available as markdown: add `.md` to its path. The full list of pages is at [llms.txt](/llms.txt).

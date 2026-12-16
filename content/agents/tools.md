@@ -1,12 +1,12 @@
 ---
 title: MCP tools reference
 nav: MCP tools reference
-description: The 12 read-only tools of the 3A DAO MCP server at https://3adao.org/mcp, what each takes and what each returns.
+description: The 13 read-only tools of the 3A DAO MCP server at https://3adao.org/mcp, what each takes and what each returns.
 section: For agents
 order: 31
 ---
 
-The server at `https://3adao.org/mcp` has 12 tools. All are read-only (`readOnlyHint: true`, `destructiveHint: false`) and none takes a key. This page follows the server's own `tools/list` answer of 16 December 2026; that answer is the authority, and an agent should read it at connect time.
+The server at `https://3adao.org/mcp` has 13 tools. All are read-only (`readOnlyHint: true`, `destructiveHint: false`) and none takes a key. This page follows the server's own `tools/list` answer of 16 December 2026, read after `get_assets` was added; that answer is the authority, and an agent should read it at connect time.
 
 ```bash
 curl -s -X POST https://3adao.org/mcp \
@@ -23,6 +23,7 @@ curl -s -X POST https://3adao.org/mcp \
 | `get_indicator_history` | `id` (required) | Ten years of one indicator | `/data/history/{id}.json` |
 | `get_macro` | none | The macro view: each chart with its reading rule, source, dates and points | [/data/macro.json](https://3adao.org/data/macro.json) |
 | `get_attention` | `theme` (optional) | Attention by theme, each signal with its reading and percentile | [/data/attention.json](https://3adao.org/data/attention.json) |
+| `get_assets` | `lane` (optional) | Every asset placed by its 28-day growth and size, and the ones not placed with the reason | [/data/assets.json](https://3adao.org/data/assets.json) |
 | `search_tokens` | `query` and field filters (all optional) | The token cards on the list, sorted by name | [/data/tokens.json](https://3adao.org/data/tokens.json) |
 | `get_token` | `symbol` (required) | One token card with every quote | `/data/tokens/{symbol}.json` |
 | `get_vault_card` | `slug` (optional) | One protocol or vault audit card, or the list of slugs | `/data/vaults/{slug}.json` |
@@ -59,6 +60,14 @@ Attention by theme (Bitcoin, crypto, DeFi, stablecoins, AI, private credit, real
 | `theme` | string | no | One theme id, for example `defi` |
 
 ## Assets
+
+### `get_assets`
+
+The [/assets](https://3adao.org/assets) data: every asset the site reads (lending markets, liquid staking, real-world credit and treasury tokens, strategy tokens), each placed by how much one unit grew over the last 28 days, per year, compounded, with its size in US dollars. Each record: lane, name, chain, the growth, the size and how it was read, both blocks and times, and for tokens both raw answers. Assets not placed are listed with the reason. Past values only, not a forecast. How to read it: [Assets overview](/data/assets#assets-overview-where-the-yield-is).
+
+| Input | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `lane` | string | no | One lane, for example `Treasury bills` |
 
 ### `search_tokens`
 

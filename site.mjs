@@ -14,6 +14,11 @@ const ROOT = dirname(new URL(import.meta.url).pathname);
 export const NAV_URL = "https://3adao.org/data/nav.json";
 export const NAV_VENDORED = join(ROOT, "nav.json");
 
+// nav.json is written for 3adao.org, so its hrefs may be site-relative ("/read"). On docs.3adao.org a relative
+// href would point at this site, so every href is resolved against 3adao.org before it is rendered.
+export const NAV_BASE = "https://3adao.org/";
+export const absHref = (href) => new URL(href, NAV_BASE).toString();
+
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** The parts of nav.json the spec defines; anything else (a note, a version) is not compared or rendered. */
@@ -68,7 +73,8 @@ const chevron = `<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="tr
  *  Phone: logo · agent button · menu button opening one sheet with every group. The Docs link is the current area here. */
 export function renderHeader(nav) {
   const n = navCore(nav);
-  const item = (i) => `<a href="${esc(i.href)}"><b>${esc(i.label)}</b>${i.line ? `<span>${esc(i.line)}</span>` : ""}</a>`;
+  const item = (i) => `<a href="${esc(absHref(i.href))}"><b>${esc(i.label)}</b>${i.line ? `<span>${esc(i.line)}</span>` : ""}</a>`;
+  n.cta.href = absHref(n.cta.href);
   const groups = n.groups
     .map((g) => `<details class="ng"><summary>${esc(g.label)}${chevron}</summary><div class="mega">${g.items.map(item).join("")}</div></details>`)
     .join("");

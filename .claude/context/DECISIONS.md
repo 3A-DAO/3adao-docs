@@ -41,5 +41,12 @@ sections carry no advice word (the site's list), no DefiLlama data and no borrow
 checks it. — Michal's redesign mission, Optima Slack C0CCZ1VBHN0 1797337727.036419 (16 Dec 2026), routed by
 3adao-marketing. _Source: PR loom/docs-uiux._
 
+### D-006 · Menu hrefs are resolved against 3adao.org
+The live `https://3adao.org/data/nav.json` (served since R1, 16 Dec 2026, 3adao-landing #73) uses site-relative
+hrefs ("/read"). Rendered as-is on docs.3adao.org they would point at this site and 404, so `site.mjs` resolves
+every nav href against `https://3adao.org/` (`absHref`), and `npm test` asserts each rendered menu href is absolute
+and equals the resolved nav href. The vendored `nav.json` is a verbatim copy of the live file. _Source: PR
+loom/docs-r1-links._
+
 ---
 _Add new decisions above this line. One decision, the why, and a source each._

@@ -6,11 +6,11 @@ section: Reading the data
 order: 22
 ---
 
-The Tools area answers one question: before you hand an agent tool your keys, what does its maker say it does? It has two parts: the [agent-tool cards](https://3adao.org/agent-tools), and 3A DAO's own read-only MCP server ([Connect your agent](/agents/connect)).
+The Tools area answers one question: before you hand an agent tool your keys, what does its maker say it does? It has two parts: the [agent-tool cards](https://3adao.org/tools) (one page per tool at `https://3adao.org/tools/<slug>`), and 3A DAO's own read-only MCP server ([Connect your agent](/agents/connect)).
 
 | Page | What it holds | Data file | MCP tool |
 | --- | --- | --- | --- |
-| [Agent tools](https://3adao.org/agent-tools) | Tools for trading agents: who decides the trade, who holds the keys, what limits apply, where they are enforced | [/data/agent-tools.json](https://3adao.org/data/agent-tools.json) | `get_agent_tool` |
+| [Agent tools](https://3adao.org/tools) | Tools for trading agents: who decides the trade, who holds the keys, what limits apply, where they are enforced | [/data/agent-tools.json](https://3adao.org/data/agent-tools.json) | `get_agent_tool` |
 
 ## The four questions
 

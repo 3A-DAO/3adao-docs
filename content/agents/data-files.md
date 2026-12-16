@@ -17,6 +17,7 @@ Every page of 3adao.org with numbers on it has a JSON copy. All JSON has CORS op
 | [/data/macro.json](https://3adao.org/data/macro.json) | The macro charts, each with `rule`, `date`, `points`; `flows_12m[]` (the five 12-month flows, in $bn) |
 | [/data/onchain.json](https://3adao.org/data/onchain.json) | `stablecoins_onchain` (supply by chain and coin, raw contract answers, blocks), `stablecoin_supply_chart`, `stablecoin_velocity`, `wallets` (sample counts) |
 | [/data/attention.json](https://3adao.org/data/attention.json) | `cells[]`: `theme`, `signal`, `value`, `date`, `fetched_at`, `source`, `percentile` |
+| [/data/assets.json](https://3adao.org/data/assets.json) | Every asset placed by its 28-day growth and size: `assets[]` (lane, name, chain, `x_pct`, `usd`, method, both blocks and times, `source_page`), `lanes[]`, `not_placed[]` with the reason |
 | [/data/tokens.json](https://3adao.org/data/tokens.json) and `/data/tokens/{symbol}.json` | Token cards, with supply now, 28 days and 1 year before, read on-chain |
 | [/data/vaults.json](https://3adao.org/data/vaults.json) and `/data/vaults/{slug}.json` | Protocol and vault audit cards, with `contract_reads[]` (chain, contract, method, function, block, raw, decoded) |
 | [/data/rwa.json](https://3adao.org/data/rwa.json) | Real-world-asset tokens, one row per token and chain, with raw values, contract, call and block |

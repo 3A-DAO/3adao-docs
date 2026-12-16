@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, relative } from "node:path";
-import { fetchLive, readVendored, navCore, validNav, loadNav, menuPairs } from "../site.mjs";
+import { fetchLive, readVendored, navCore, validNav, loadNav, menuPairs, absHref } from "../site.mjs";
 
 const ROOT = join(dirname(new URL(import.meta.url).pathname), "..");
 const CONTENT = join(ROOT, "content");
@@ -70,11 +70,13 @@ test("vendored nav.json equals the live https://3adao.org/data/nav.json (skipped
 test("the rendered top menu carries exactly the nav's labels and hrefs, on every page", async () => {
   assert.ok(existsSync(DIST), "run npm run build first");
   const { nav } = await loadNav();
-  const expected = navCore(nav).groups.flatMap((g) => g.items.map((i) => [i.label, i.href]));
+  // Hrefs are resolved against 3adao.org: a relative "/read" in nav.json must never render as a docs.3adao.org link.
+  const expected = navCore(nav).groups.flatMap((g) => g.items.map((i) => [i.label, absHref(i.href)]));
+  for (const [, href] of expected) assert.ok(/^https:\/\//.test(href), `absolute href: ${href}`);
   for (const f of walk(DIST, ".html")) {
     const html = readFileSync(f, "utf8");
     assert.deepEqual(menuPairs(html), expected, relative(DIST, f));
-    assert.ok(html.includes(`href="${navCore(nav).cta.href}"`), `${relative(DIST, f)}: the Connect your agent button`);
+    assert.ok(html.includes(`href="${absHref(navCore(nav).cta.href)}"`), `${relative(DIST, f)}: the Connect your agent button`);
   }
 });
 

@@ -14,16 +14,16 @@ Nothing here is financial advice. Tokens can lose value, and on-chain transactio
 
 | Area | What it answers | Read about it |
 | --- | --- | --- |
-| Read | Where are we in the cycle? Early-warning indicators with their rules, plus macro, on-chain and attention data. | [Reading the data: Read](/data/read) |
-| Assets | Where does a token's value come from, and where is the yield? Tokens, lending yield, real-world assets, strategies. | [Reading the data: Assets](/data/assets) |
-| Tools | What does an agent tool do with your keys? Who decides the trade, who holds the keys, what limits apply. | [Reading the data: Tools](/data/tools) |
+| [Read](https://3adao.org/read) | Where are we in the cycle? Early-warning indicators with their rules, plus macro, on-chain and attention data. | [Reading the data: Read](/data/read) |
+| [Assets](https://3adao.org/assets) | Where does a token's value come from, and where is the yield? Every asset by its yield and size, tokens, lending yield, real-world assets, strategies. | [Reading the data: Assets](/data/assets) |
+| [Tools](https://3adao.org/tools) | What does an agent tool do with your keys? Who decides the trade, who holds the keys, what limits apply. | [Reading the data: Tools](/data/tools) |
 
 ## For AI agents
 
 The same data is served to agents by a read-only MCP server at `https://3adao.org/mcp`: no key, no account, no write tool.
 
 1. [Connect your agent](/agents/connect): the address, and the setup for Claude, Claude Code, ChatGPT, Cursor and VS Code.
-2. [MCP tools reference](/agents/tools): the 12 tools, what each takes and what it returns.
+2. [MCP tools reference](/agents/tools): the 13 tools, what each takes and what it returns.
 3. [Data files](/agents/data-files): the JSON files, feeds and the `llms.txt` behind every page.
 4. [How to cite](/agents/cite): which fields to quote with a number so that a reader can check it.
 

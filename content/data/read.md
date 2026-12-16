@@ -10,7 +10,7 @@ The Read area answers one question: where are we in the cycle? It has four pages
 
 | Page | What it holds | Data file | MCP tool |
 | --- | --- | --- | --- |
-| [Market check](https://3adao.org/) | The early-warning indicators, each with its rule, record and status | [/data/indicators.json](https://3adao.org/data/indicators.json) | `get_cycle_signals` |
+| [Market check](https://3adao.org/read) | The early-warning indicators, each with its rule, record and status | [/data/indicators.json](https://3adao.org/data/indicators.json) | `get_cycle_signals` |
 | [Macro](https://3adao.org/macro) | Government, Fed, money and credit flows | [/data/macro.json](https://3adao.org/data/macro.json) | `get_macro` |
 | [On-chain](https://3adao.org/onchain) | Stablecoin supply and velocity read from the chains, and liquidity-provider wallets | [/data/onchain.json](https://3adao.org/data/onchain.json) | `get_wallet` (wallets) |
 | [Attention](https://3adao.org/attention) | Attention by theme | [/data/attention.json](https://3adao.org/data/attention.json) | `get_attention` |

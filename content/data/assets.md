@@ -10,11 +10,24 @@ The Assets area answers two questions: where does a token's value come from, and
 
 | Page | What it holds | Data file | MCP tool |
 | --- | --- | --- | --- |
+| [Assets overview](https://3adao.org/assets) | Every asset read, placed by its 28-day growth and its size | [/data/assets.json](https://3adao.org/data/assets.json) | `get_assets` |
 | [Tokens](https://3adao.org/tokens) | Token cards: where each token's value comes from, in its issuer's own words | [/data/tokens.json](https://3adao.org/data/tokens.json) | `search_tokens`, `get_token` |
 | [Yield](https://3adao.org/yield) | Lending markets and vaults: the 28-day on-chain yield, and audit cards on who controls each | [/data/vaults.json](https://3adao.org/data/vaults.json) | `get_vault_card` |
 | [Real-world assets](https://3adao.org/rwa) | Tokens that hold loans, funds, treasury bills or shares off-chain | [/data/rwa.json](https://3adao.org/data/rwa.json) | `get_rwa` |
 | [Strategies](https://3adao.org/strategies) | Tokens whose value follows an actively managed trading strategy | [/data/strategies.json](https://3adao.org/data/strategies.json) | `get_strategies` |
 | [Swap ↗](https://swap.3adao.org) | The OPS swap: strategy tokens from your own wallet | [swap.3adao.org/llms.txt](https://swap.3adao.org/llms.txt) | the swap's own MCP server, see [For agents](/swap/for-agents) |
+
+## Assets overview: where the yield is
+
+[Assets](https://3adao.org/assets) places every asset the site reads in one picture: lending markets, liquid staking, real-world credit and treasury tokens, and strategy tokens.
+
+- **One dot is one asset.** Its place across is how much one unit of it grew over the last 28 days, per year, compounded: (end ÷ start) ^ (365 days ÷ the time between the two blocks) − 1.
+- **Lending markets** use the 28-day yield from the [Yield](#yield) list. **Tokens** use their own value per token, read with the same call at both blocks.
+- **Dot area** is the asset's size in US dollars, priced as its source page prices it.
+- **Lanes:** Stablecoin lending, ETH lending, BTC lending, Liquid staking, Private credit, Treasury bills, Strategies.
+- **Not placed:** an asset that cannot be placed is listed under the chart with its reason. Examples: the call reverts at the block 28 days back, the token's number is a share multiplier rather than a value per token, or no size in US dollars could be read.
+- **Each record** in `/data/assets.json` carries its lane, name, chain, the growth (`x_pct`), the size (`usd`), how both were read, both blocks and times, and the page it comes from (`source_page`).
+- Past values only, not a forecast.
 
 ## Tokens
 

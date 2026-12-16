@@ -1,6 +1,6 @@
 ---
 title: For AI agents and developers
-nav: For agents
+nav: Swap data for agents
 description: The machine-readable token list and the read-only MCP server at swap.3adao.org - what each returns, how to call it, and what it cannot do.
 section: Swap
 order: 21

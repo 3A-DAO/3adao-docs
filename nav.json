@@ -1,0 +1,37 @@
+{
+  "version": "vendored-2026-12-16",
+  "note": "Vendored copy of https://3adao.org/data/nav.json (SPEC-UIUX-5 §2). The build uses the live file when it is served and this copy only when it is not; npm test fails when both exist and differ. Labels follow the design; hrefs point at pages that are live today (/read, /assets, /tools and /agents are not yet served, so they map to /, /tokens, /agent-tools and the docs Connect page until the live file replaces this copy).",
+  "groups": [
+    {
+      "label": "Read",
+      "href": "https://3adao.org/",
+      "items": [
+        { "label": "Market check", "href": "https://3adao.org/", "line": "The early-warning indicators, each with its rule" },
+        { "label": "Macro", "href": "https://3adao.org/macro", "line": "Government, Fed and credit flows" },
+        { "label": "On-chain", "href": "https://3adao.org/onchain", "line": "Stablecoin supply, velocity and wallets" },
+        { "label": "Attention", "href": "https://3adao.org/attention", "line": "Where attention is, by theme" }
+      ]
+    },
+    {
+      "label": "Assets",
+      "href": "https://3adao.org/tokens",
+      "items": [
+        { "label": "Tokens", "href": "https://3adao.org/tokens", "line": "Where a token's value comes from" },
+        { "label": "Yield", "href": "https://3adao.org/yield", "line": "Lending markets, 28-day yield" },
+        { "label": "Real-world assets", "href": "https://3adao.org/rwa", "line": "Tokens backed off-chain" },
+        { "label": "Strategies", "href": "https://3adao.org/strategies", "line": "Actively managed tokens" },
+        { "label": "Swap ↗", "href": "https://swap.3adao.org", "line": "Strategy tokens, from your own wallet" }
+      ]
+    },
+    {
+      "label": "Tools",
+      "href": "https://3adao.org/agent-tools",
+      "items": [
+        { "label": "Agent tools", "href": "https://3adao.org/agent-tools", "line": "Who decides, who holds the keys" },
+        { "label": "Connect your agent", "href": "https://docs.3adao.org/agents/connect", "line": "The 3A DAO MCP server, in 3 steps" },
+        { "label": "Docs ↗", "href": "https://docs.3adao.org", "line": "Methods, data files, MCP reference" }
+      ]
+    }
+  ],
+  "cta": { "label": "Connect your agent", "href": "https://docs.3adao.org/agents/connect" }
+}

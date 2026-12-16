@@ -17,9 +17,13 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, existsSync, statSync } from "node:fs";
 import { join, relative, dirname } from "node:path";
 import { marked } from "marked";
+import { loadNav, renderHeader, CSS } from "./site.mjs";
 
 const ROOT = dirname(new URL(import.meta.url).pathname);
 const CONTENT = join(ROOT, "content");
+// Self-hosted fonts (OFL, licences beside them), copied byte for byte to /fonts. woff2 and the licence
+// texts only: the same one-type rule as images and PDFs.
+const FONTS = join(ROOT, "assets", "fonts");
 const DIST = join(ROOT, "dist");
 const SITE = "https://docs.3adao.org";
 const REPO = "https://github.com/3A-DAO/3adao-docs";
@@ -27,6 +31,15 @@ const REPO = "https://github.com/3A-DAO/3adao-docs";
 // "source / edit / report" links would 404 for every reader.
 const REPO_PUBLIC = true;
 const CHECK = process.argv.includes("--check");
+
+// The shared top menu (SPEC-UIUX-5 §2): the live https://3adao.org/data/nav.json when served, else ./nav.json.
+const { nav: NAV, source: NAV_SOURCE } = await loadNav();
+const HEADER = renderHeader(NAV);
+
+// Sidebar sections, in this order. Every page under content/3a-protocol/ goes into Archive, which is a
+// closed <details> under the main sections (open only on an archive page), keeping its sub-sections.
+const SECTION_ORDER = ["Start here", "Reading the data", "For agents", "Swap"];
+const isArchive = (p) => p.slug.startsWith("3a-protocol/") || p.section === "Archive";
 
 // ---------------------------------------------------------------- frontmatter
 
@@ -162,71 +175,52 @@ marked.use({
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-function nav(current) {
-  const groups = new Map();
-  for (const p of pages) {
-    const key = p.section || "Documentation";
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(p);
+function navList(items, current) {
+  let out = "<ul>";
+  for (const p of items) {
+    const here = p.url === current ? ' aria-current="page"' : "";
+    out += `<li><a href="${p.url}"${here}>${esc(p.meta.nav || p.meta.title)}</a></li>`;
   }
-  let out = "";
-  for (const [section, items] of groups) {
-    out += `<p class="nav-section">${esc(section)}</p><ul>`;
-    for (const p of items) {
-      const here = p.url === current ? ' aria-current="page"' : "";
-      out += `<li><a href="${p.url}"${here}>${esc(p.meta.nav || p.meta.title)}</a></li>`;
-    }
-    out += "</ul>";
-  }
-  return out;
+  return out + "</ul>";
 }
 
-const CSS = `
-:root{--bg:#0f1012;--fg:#e8e6e3;--muted:#a5a29d;--line:#2a2c30;--accent:#e8e6e3;--code:#16181b}
-@media(prefers-color-scheme:light){:root{--bg:#fbfaf9;--fg:#1a1a1a;--muted:#5c5a57;--line:#e3e0dc;--accent:#111;--code:#f3f1ee}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:underline;text-underline-offset:.2em;text-decoration-color:var(--muted)}
-a:hover{text-decoration-color:var(--fg)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px}
-header{border-bottom:1px solid var(--line)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px;gap:24px}
-.brand{font-weight:600;letter-spacing:.02em;text-decoration:none}
-.brand span{color:var(--muted);font-weight:400}
-nav.side{padding:36px 0;font-size:14px;position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto}
-nav.side ul{list-style:none;margin:0 0 22px;padding:0}
-nav.side li{margin:.35em 0}
-nav.side a{text-decoration:none;color:var(--muted)}
-nav.side a:hover{color:var(--fg)}
-nav.side a[aria-current=page]{color:var(--fg);font-weight:600}
-.nav-section{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 .5em;opacity:.75}
-main{padding:36px 0 96px;min-width:0}
-main h1{font-size:34px;line-height:1.2;margin:0 0 .3em;letter-spacing:-.02em}
-main h2{font-size:23px;margin:2em 0 .5em;letter-spacing:-.01em}
-main h3{font-size:17px;margin:1.8em 0 .4em}
-main .lede{color:var(--muted);font-size:18px;margin:0 0 2em}
-code{background:var(--code);padding:.15em .4em;border-radius:4px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-pre{background:var(--code);padding:16px 18px;border-radius:8px;overflow-x:auto;border:1px solid var(--line)}
-pre code{background:none;padding:0;font-size:13.5px;line-height:1.6}
-blockquote{margin:1.5em 0;padding:.1em 0 .1em 18px;border-left:3px solid var(--line);color:var(--muted)}
-table{border-collapse:collapse;width:100%;margin:1.5em 0;font-size:14.5px;display:block;overflow-x:auto}
-th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
-th{background:var(--code);font-weight:600}
-hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
-main img{display:block;max-width:100%;height:auto;margin:1.5em 0;border:1px solid var(--line);border-radius:8px}
-footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-footer .wrap{display:block;padding-top:24px;padding-bottom:48px}
-footer p{margin:0 0 .7em;max-width:70ch}
-header nav.top{display:flex;gap:20px;font-size:14px}
-header nav.top a{text-decoration:none;color:var(--muted)}
-header nav.top a:hover{color:var(--fg)}
-.src{margin-top:3em;padding-top:1.2em;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
-@media(max-width:820px){.wrap{grid-template-columns:1fr;gap:0}nav.side{position:static;max-height:none;padding:24px 0 0;border-bottom:1px solid var(--line)}main{padding-top:24px}}
-`.trim();
+function nav(current) {
+  const main = new Map(SECTION_ORDER.map((s) => [s, []]));
+  const archive = new Map();
+  for (const p of pages) {
+    if (isArchive(p)) {
+      const sub = p.section && p.section !== "Archive" ? p.section : "Overview";
+      if (!archive.has(sub)) archive.set(sub, []);
+      archive.get(sub).push(p);
+      continue;
+    }
+    const key = p.section || "Start here";
+    if (!main.has(key)) throw new Error(`${p.rel}: section "${key}" is not one of ${SECTION_ORDER.join(", ")}, Archive`);
+    main.get(key).push(p);
+  }
+  let out = "";
+  for (const [section, items] of main) {
+    if (!items.length) continue;
+    out += `<p class="nav-section">${esc(section)}</p>${navList(items, current)}`;
+  }
+  const count = [...archive.values()].reduce((n, a) => n + a.length, 0);
+  const open = [...archive.values()].some((a) => a.some((p) => p.url === current)) ? " open" : "";
+  out += `<details${open}><summary>Archive <span>· the 3A protocol, ${count} pages</span></summary>`;
+  for (const [sub, items] of archive) out += `<p class="nav-sub">${esc(sub.replace(/^Protocol: /, ""))}</p>${navList(items, current)}`;
+  return out + "</details>";
+}
+
+// Wide tables scroll inside their own box, never the page (no horizontal scroll at 390 px).
+const wrapTables = (html) => html.replace(/<table>/g, '<div class="tbl"><table>').replace(/<\/table>/g, "</table></div>");
+
+function crumb(p) {
+  if (!p.slug) return "";
+  return `<p class="crumb">Docs › ${esc(isArchive(p) ? "Archive" : p.section || "Start here")}</p>`;
+}
 
 function page(p) {
   const canonical = `${SITE}${p.url}`;
-  const html = marked.parse(p.body);
+  const html = wrapTables(marked.parse(p.body));
   const mdHref = (p.slug ? `/${p.slug}` : "/index") + ".md";
   return `<!doctype html>
 <html lang="en">
@@ -244,11 +238,11 @@ function page(p) {
 <style>${CSS}</style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="/">3A DAO <span>Docs</span></a><nav class="top"><a href="https://swap.3adao.org">Open the swap</a><a href="https://3adao.org/blog">Blog</a>${REPO_PUBLIC ? `<a href="${REPO}">Source on GitHub</a>` : ""}</nav></div></header>
+${HEADER}
 <div class="wrap">
-<nav class="side">${nav(p.url)}</nav>
+<nav class="side" aria-label="Docs">${nav(p.url)}</nav>
 <main>
-<h1>${esc(p.meta.title)}</h1>
+${crumb(p)}<h1>${esc(p.meta.title)}</h1>
 <p class="lede">${esc(p.meta.description)}</p>
 ${html}
 ${REPO_PUBLIC
@@ -256,7 +250,7 @@ ${REPO_PUBLIC
   : `<p class="src">This page is also available <a href="${mdHref}">as markdown</a>.</p>`}
 </main>
 </div>
-<footer><div class="wrap"><p>Every page here is markdown in one repository and this site is built from it: one copy of every sentence, readable by people and by agents (<a href="/llms.txt">llms.txt</a>).</p><p>Nothing on this site is financial advice. Tokens can lose value, and on-chain transactions cannot be reversed. <a href="https://swap.3adao.org">swap.3adao.org</a> · <a href="https://3adao.org/blog">Blog</a></p></div></footer>
+<footer><div class="in"><p>Every page here is markdown in one repository and this site is built from it: one copy of every sentence, readable by people and by agents (<a href="/llms.txt">llms.txt</a>${REPO_PUBLIC ? `, <a href="${REPO}">source on GitHub</a>` : ""}).</p><p>Data and historical rules only. Not financial advice. Past signals do not predict future results. Tokens can lose value, and on-chain transactions cannot be reversed. <a href="https://3adao.org/">3adao.org</a> · <a href="https://swap.3adao.org">swap.3adao.org</a> · <a href="https://3adao.org/blog">Blog</a></p></div></footer>
 </body>
 </html>
 `;
@@ -275,16 +269,31 @@ for (const p of pages) {
 for (const f of images) files.set(relative(CONTENT, f).replace(/\\/g, "/"), readFileSync(f));
 for (const f of downloads) files.set(relative(CONTENT, f).replace(/\\/g, "/"), readFileSync(f));
 
+for (const entry of existsSync(FONTS) ? readdirSync(FONTS) : []) {
+  if (!/\.woff2$|^LICENSE-[a-z0-9-]+\.txt$/.test(entry)) throw new Error(`assets/fonts/${entry}: only .woff2 files and their LICENSE-*.txt belong there`);
+  files.set(`fonts/${entry}`, readFileSync(join(FONTS, entry)));
+}
+
+// llms.txt lists the pages by sidebar section, in sidebar order, the Archive last.
+const llmsSections = [...SECTION_ORDER, "Archive"].map((s) => [
+  s,
+  pages.filter((p) => (s === "Archive" ? isArchive(p) : !isArchive(p) && (p.section || "Start here") === s)),
+]);
 files.set(
   "llms.txt",
   `# 3A DAO Docs\n\n` +
-    `> Documentation for 3A DAO: the OPS swap at swap.3adao.org (buy and sell OPS tokens\n` +
-    `> with USDC on Arbitrum; buying with any other token is paused) and the archived docs of\n` +
-    `> the 3A borrowing protocol (EURO3, vaults, the Stability Pool and the A3A token).\n\n` +
+    `> Documentation for 3A DAO: how to read the data on 3adao.org (market indicators, macro, on-chain\n` +
+    `> and attention data, token, yield, real-world-asset and strategy lists, agent tools), how to\n` +
+    `> connect an AI agent to the read-only MCP server at https://3adao.org/mcp, the OPS swap at\n` +
+    `> swap.3adao.org, and the archived docs of the 3A borrowing protocol. Data and historical\n` +
+    `> rules only. Not financial advice.\n\n` +
     `Every page below is also available as markdown by appending .md to its path, and is\n` +
-    `served as markdown to AI-agent user-agents at the canonical URL.\n\n` +
-    `## Docs\n\n` +
-    pages.map((p) => `- [${p.meta.title}](${SITE}${p.url}): ${p.meta.description}`).join("\n") +
+    `served as markdown at the canonical URL to AI-agent user-agents and to requests that send\n` +
+    `Accept: text/markdown.\n\n` +
+    llmsSections
+      .filter(([, list]) => list.length)
+      .map(([s, list]) => `## ${s}\n\n` + list.map((p) => `- [${p.meta.title}](${SITE}${p.url}): ${p.meta.description}`).join("\n"))
+      .join("\n\n") +
     `\n`
 );
 
@@ -322,7 +331,7 @@ if (CHECK) {
     console.error(`STALE (${stale.length}): ${stale.slice(0, 8).join(", ")}`);
     process.exit(1);
   }
-  console.log(`OK: dist matches content (${pages.length} pages).`);
+  console.log(`OK: dist matches content (${pages.length} pages). Top menu from: ${NAV_SOURCE}`);
   process.exit(0);
 }
 
@@ -333,3 +342,4 @@ for (const [rel, body] of files) {
   writeFileSync(path, body);
 }
 console.log(`Built ${pages.length} pages, ${files.size} files -> dist/`);
+console.log(`Top menu from: ${NAV_SOURCE}`);

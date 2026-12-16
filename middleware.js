@@ -11,7 +11,7 @@
 const AGENTS = /(ClaudeBot|Claude-User|Claude-SearchBot|GPTBot|ChatGPT-User|OAI-SearchBot|PerplexityBot|Perplexity-User|Google-Extended|CCBot|Applebot-Extended|Bytespider|meta-externalagent)/i;
 
 export const config = {
-  matcher: ["/((?!_next|favicon|.*\\.(?:css|js|svg|png|jpg|webp|ico|txt|xml|json|md)$).*)"],
+  matcher: ["/((?!_next|favicon|.*\\.(?:css|js|svg|png|jpg|webp|ico|txt|xml|json|md|pdf|woff2)$).*)"],
 };
 
 export default function middleware(request) {

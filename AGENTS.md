@@ -11,7 +11,10 @@ artefact. If a published page disagrees with the markdown here, the markdown is 
 
 - `content/**/*.md`: the docs. This is the only place to change what the site says.
 - `build.mjs`: markdown → `dist/`. One dependency (`marked`).
-- `middleware.js`: serves the markdown source to AI agents at the canonical URL.
+- `site.mjs`: the shared top menu, read at build from `https://3adao.org/data/nav.json` (vendored `nav.json` while
+  that is not served), and the brand CSS. `assets/fonts/`: the self-hosted fonts and their licences.
+- `test/`: `npm test`, run after a build.
+- `middleware.js`: serves the markdown source to AI agents (and to `Accept: text/markdown`) at the canonical URL.
 - `vercel.json`: build config, headers, and the redirects that keep old GitBook URLs working.
 - `dist/`, `node_modules/`: not content. Never edit `dist/` by hand.
 - `.claude/`: the agent inner loop (context store, subagents, gates). Start at [CLAUDE.md](CLAUDE.md).
@@ -21,6 +24,7 @@ artefact. If a published page disagrees with the markdown here, the markdown is 
 ```bash
 npm install
 npm run build     # regenerate dist/
+npm test          # menu, words, archive, no-script and markdown-twin checks
 npm run check     # exits 1 if dist/ is stale
 ```
 

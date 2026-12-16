@@ -32,5 +32,14 @@ approve the PRs, no direct pushes". ⚠️ Agents and Michal share the `token-bo
 agent's merge from his: the rule that only Michal merges is held by agents, not enforced by GitHub. A real lock needs
 a separate non-admin account for agents. _Source: PWW Slack C0CCD6PSQ7R thread 1793190795.961219, 2026-10-29._
 
+### D-005 · Dark brand, shared top menu, five sidebar sections (SPEC-UIUX-5 §10)
+The site uses 3adao.org's palette and self-hosted fonts, the menu from `https://3adao.org/data/nav.json`
+(vendored `nav.json` while it is not served; its hrefs point at pages live on 16 Dec 2026, since /read, /assets,
+/tools and /agents were not yet served), and the sidebar Start here · Reading the data · For agents · Swap ·
+Archive. Every page under `content/3a-protocol/` is in the Archive (a closed `<details>`), at its old URL. The new
+sections carry no advice word (the site's list), no DefiLlama data and no borrowing-protocol content; `npm test`
+checks it. — Michal's redesign mission, Optima Slack C0CCZ1VBHN0 1797337727.036419 (16 Dec 2026), routed by
+3adao-marketing. _Source: PR loom/docs-uiux._
+
 ---
 _Add new decisions above this line. One decision, the why, and a source each._

@@ -11,6 +11,10 @@ never advise clicking through a wallet warning). This store describes STRUCTURE 
 | Component | Lang | Role | In → Out |
 |---|---|---|---|
 | `build.mjs` | Node ESM | The whole build. Walks `content/` recursively, parses frontmatter, renders HTML + the byte-identical markdown twin, generates nav / `llms.txt` / `sitemap.xml` / `robots.txt` | `content/**/*.md` → `dist/` |
+| `site.mjs` | Node ESM | The shared top menu and the brand CSS. Loads `https://3adao.org/data/nav.json` at build (fallback: vendored `nav.json`), renders the `<details>` menu, holds the palette and `@font-face` rules | nav.json → header HTML + CSS |
+| `nav.json` | JSON | Vendored copy of the shared menu (SPEC-UIUX-5 §2). Used only while the live file is not served | — |
+| `assets/fonts/` | woff2 + OFL licences | Archivo, IBM Plex Sans, IBM Plex Mono, byte-identical to `3adao-landing/public/fonts`; copied to `/fonts` | — |
+| `test/site.test.mjs` | node:test | `npm test` after a build: nav vendored = live (skips while not served), rendered menu = nav, advice/banned words in the new sections, no DefiLlama or borrowing-protocol content outside the Archive, sidebar order, no script, no other-origin request, fonts + licences, markdown twins | `content/` + `dist/` → pass/fail |
 | `build.mjs --check` | Node ESM | Staleness check: exits 1 if `dist/` would differ from a fresh build. `npm run check` | `content/` + `dist/` → exit 0/1 |
 | `middleware.js` | Vercel Edge | Serves the **markdown source** to AI-agent user-agents at the canonical URL | request → `x-middleware-rewrite` to `<path>.md` |
 | `vercel.json` | config | Build command, `cleanUrls`, security headers, `text/markdown` on `*.md`, redirects for old GitBook URLs | — |

@@ -47,4 +47,4 @@ order: 20
 
 **Is this advice?** No. See [Risks and fees](/swap/risks-and-fees).
 
-**Where are the protocol docs?** The borrowing protocol (EURO3, vaults, the Stability Pool) is documented under [3A Protocol](/3a-protocol/welcome-to-3a).
+**Where are the docs of 3A DAO's retired product?** In the [Archive](/3a-protocol/overview).

@@ -5,7 +5,8 @@
   "description": "Markdown source of truth for docs.3adao.org",
   "scripts": {
     "build": "node build.mjs",
-    "check": "node build.mjs --check"
+    "check": "node build.mjs --check",
+    "test": "node --test test/"
   },
   "dependencies": {
     "marked": "^15.0.0"

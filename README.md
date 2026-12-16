@@ -4,6 +4,10 @@ Markdown source of truth for **[docs.3adao.org](https://docs.3adao.org)**.
 
 ## What these docs are
 
+- **Reading the data** on [3adao.org](https://3adao.org): what each number in the Read, Assets and Tools areas
+  means and how it is read (`content/data/`).
+- **For agents**: how to connect an AI agent to the read-only MCP server at `https://3adao.org/mcp`, its tools,
+  the data files, and how to cite (`content/agents/`).
 - **The OPS swap** at [swap.3adao.org](https://swap.3adao.org): what the OPS tokens are, how to buy them with
   USDC on Arbitrum or (when that route is open; it is paused on production) with any other token from an EVM chain,
   what each screen means, and what to do when something goes wrong. The llms.txt header in `build.mjs` says the same.
@@ -27,15 +31,20 @@ content/**/*.md  the docs. frontmatter: title, description, nav, section, order
 content/img/**   screenshots, PNG only
 content/files/** downloads (audit reports, brand sheets), PDF only, linked as /files/<page>/<name>.pdf
 build.mjs        markdown -> dist/. one dependency (marked)
-middleware.js    serves the markdown source to AI agents at the canonical URL
+site.mjs         the shared top menu (from 3adao.org/data/nav.json) and the brand CSS
+nav.json         vendored copy of 3adao.org/data/nav.json, used only while the live file is not served
+assets/fonts/    self-hosted woff2 fonts and their OFL licences, served at /fonts
+middleware.js    serves the markdown source to AI agents (and Accept: text/markdown) at the canonical URL
 vercel.json      build config, headers, redirects
+test/            npm test: menu, words, archive, no-script and markdown-twin checks
 ```
 
 ## Local
 
 ```bash
 npm install
-npm run build      # -> dist/
+npm run build      # -> dist/ (fetches the live nav.json; falls back to nav.json)
+npm test           # run after a build
 npm run check      # exit 1 if dist/ is stale
 ```
 
@@ -54,9 +63,15 @@ order: 12
 ---
 ```
 
-`title` and `description` are required; the build fails without them. `section` groups the nav, `order` sorts it,
-`nav` overrides the sidebar label. Sections appear in the order of their first page, so keep a page inside its
-section's range: `Start here` 1–9, `Swap` 10–39, `3A Protocol` 100 and up.
+`title` and `description` are required; the build fails without them. `section` is one of `Start here`,
+`Reading the data`, `For agents`, `Swap` (the sidebar shows them in that order; any other value fails the build),
+`order` sorts pages inside a section, `nav` overrides the sidebar label. Every page under `content/3a-protocol/` goes
+into the closed **Archive** group at the bottom of the sidebar, whatever its `section` (which there names its
+sub-group). Order ranges: `Start here` 1–9, `Swap` 10–19 and 21, `Reading the data` 20–22, `For agents` 30–39,
+Archive 100 and up.
+
+The new sections (`Reading the data`, `For agents`) must carry no word from 3adao.org's advice list, and no page
+outside the Archive may carry DefiLlama data or the borrowing protocol's content: `npm test` checks both.
 
 Navigation, `llms.txt`, `sitemap.xml` and `robots.txt` are generated from the content.
 

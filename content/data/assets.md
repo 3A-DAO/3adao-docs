@@ -21,7 +21,7 @@ The Assets area answers two questions: where does a token's value come from, and
 
 [Assets](https://3adao.org/assets) places every asset the site reads in one picture: lending markets, liquid staking, real-world credit and treasury tokens, and strategy tokens.
 
-- **One dot is one asset.** Its place across is how much one unit of it grew over the last 28 days, per year, compounded: (end ÷ start) ^ (365 days ÷ the seconds between the two blocks) − 1.
+- **One dot is one asset.** Its place across is how much one unit of it grew over the last 28 days, per year, compounded: (end ÷ start) ^ (365 days ÷ the time between the two blocks) − 1.
 - **Lending markets** use the 28-day yield from the [Yield](#yield) list. **Tokens** use their own value per token, read with the same call at both blocks.
 - **Dot area** is the asset's size in US dollars, priced as its source page prices it.
 - **Lanes:** Stablecoin lending, ETH lending, BTC lending, Liquid staking, Private credit, Treasury bills, Strategies.

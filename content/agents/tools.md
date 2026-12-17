@@ -6,7 +6,7 @@ section: For agents
 order: 31
 ---
 
-The server at `https://3adao.org/mcp` has 15 tools. All are read-only (`readOnlyHint: true`, `destructiveHint: false`) and none takes a key. This page follows the server's own `tools/list` answer of 16 December 2026, read after `get_assets` was added; that answer is the authority, and an agent should read it at connect time.
+The server at `https://3adao.org/mcp` has 15 tools. All are read-only (`readOnlyHint: true`, `destructiveHint: false`) and none takes a key. This page follows the server's own `tools/list` answer of 17 December 2026, read after `get_yields` was added; that answer is the authority, and an agent should read it at connect time.
 
 ```bash
 curl -s -X POST https://3adao.org/mcp \

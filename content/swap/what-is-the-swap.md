@@ -14,7 +14,7 @@ order: 10
 
 The tokens are not all the same kind of product, and two of them move in opposite directions. Check which one you are buying.
 
-The swap page describes OPS tokens like this: they "track actively managed trading strategies". The single-asset ones check their market-risk indicators daily and can go short, and the AI baskets rebalance monthly. For both, and for the issuer, the page points to Optima Financial's own [llms.txt](https://optima.financial/llms.txt), which describes those rules and names Optima Financial UG (haftungsbeschränkt) in Berlin as the issuer.
+The swap page describes OPS tokens like this: they "track Optima's trading strategies and rule-based baskets". The single-asset ones check their market-risk indicators daily and can go short, and the AI baskets rebalance monthly. For both, and for the issuer, the page points to Optima Financial's own [llms.txt](https://optima.financial/llms.txt), which describes those rules and names Optima Financial UG (haftungsbeschränkt) in Berlin as the issuer.
 
 ### Single-asset strategies: OPSBTC and OPSSOL
 

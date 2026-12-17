@@ -62,7 +62,7 @@
     {
      "label": "Strategies",
      "href": "https://3adao.org/strategies",
-     "line": "Tokens whose value tracks a managed strategy",
+     "line": "Tokens that track a managed strategy or a rule-based basket",
      "external": false
     },
     {

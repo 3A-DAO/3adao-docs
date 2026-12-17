@@ -115,7 +115,7 @@ The [/rwa](https://3adao.org/rwa) data: tokens that hold loans, funds, treasury 
 
 ### `get_strategies`
 
-The [/strategies](https://3adao.org/strategies) data: tokens whose value follows an actively managed trading strategy, one row per token and chain, with the same fields as `get_rwa`; size is given where the token can be priced. No inputs.
+The [/strategies](https://3adao.org/strategies) data: tokens whose value follows a managed trading strategy or a rule-based basket, one row per token and chain, with the same fields as `get_rwa`; size is given where the token can be priced. No inputs.
 
 ### `get_daily_history`
 

@@ -17,7 +17,7 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, existsSync, statSync } from "node:fs";
 import { join, relative, dirname } from "node:path";
 import { marked } from "marked";
-import { loadNav, renderHeader, CSS } from "./site.mjs";
+import { loadNav, renderHeader, CSS, MENU_JS } from "./site.mjs";
 
 const ROOT = dirname(new URL(import.meta.url).pathname);
 const CONTENT = join(ROOT, "content");
@@ -251,6 +251,7 @@ ${REPO_PUBLIC
 </main>
 </div>
 <footer><div class="in"><p>Every page here is markdown in one repository and this site is built from it: one copy of every sentence, readable by people and by agents (<a href="/llms.txt">llms.txt</a>${REPO_PUBLIC ? `, <a href="${REPO}">source on GitHub</a>` : ""}).</p><p>Data and historical rules only. Not financial advice. Past signals do not predict future results. Tokens can lose value, and on-chain transactions cannot be reversed. <a href="https://3adao.org/">3adao.org</a> · <a href="https://swap.3adao.org">swap.3adao.org</a> · <a href="https://3adao.org/blog">Blog</a></p></div></footer>
+<script src="/menu.js" defer></script>
 </body>
 </html>
 `;
@@ -273,6 +274,11 @@ for (const entry of existsSync(FONTS) ? readdirSync(FONTS) : []) {
   if (!/\.woff2$|^LICENSE-[a-z0-9-]+\.txt$/.test(entry)) throw new Error(`assets/fonts/${entry}: only .woff2 files and their LICENSE-*.txt belong there`);
   files.set(`fonts/${entry}`, readFileSync(join(FONTS, entry)));
 }
+
+// The shared menu (R4): the 3A mark 3adao.org and swap.3adao.org draw at the same place (the same 64 px PNG), and
+// /menu.js, which adds Esc and outside-click closing. The menu works without it.
+files.set("logo-mark-64.png", readFileSync(join(ROOT, "assets", "logo-mark-64.png")));
+files.set("menu.js", MENU_JS);
 
 // llms.txt lists the pages by sidebar section, in sidebar order, the Archive last.
 const llmsSections = [...SECTION_ORDER, "Archive"].map((s) => [

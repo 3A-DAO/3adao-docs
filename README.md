@@ -34,9 +34,10 @@ build.mjs        markdown -> dist/. one dependency (marked)
 site.mjs         the shared top menu (from 3adao.org/data/nav.json) and the brand CSS
 nav.json         vendored copy of 3adao.org/data/nav.json, used only while the live file is not served
 assets/fonts/    self-hosted woff2 fonts and their OFL licences, served at /fonts
+assets/logo-mark-64.png  the 3A mark in the menu, the same file as 3adao.org's, served at /logo-mark-64.png
 middleware.js    serves the markdown source to AI agents (and Accept: text/markdown) at the canonical URL
 vercel.json      build config, headers, redirects
-test/            npm test: menu, words, archive, no-script and markdown-twin checks
+test/            npm test: menu, words, archive, one-script and markdown-twin checks
 ```
 
 ## Local
@@ -83,5 +84,6 @@ canonical URL. The markdown served is the source file, byte for byte.
 ## Why the site has almost no dependencies
 
 `marked` is the only one. Docs for a DeFi product are a security surface: a compromised build step would serve
-wrong addresses or links to every reader. The build is a single file you can read in a sitting, and there is no
-client-side JavaScript.
+wrong addresses or links to every reader. The build is a single file you can read in a sitting. Client-side
+JavaScript is one small same-origin file, `/menu.js` (written by `site.mjs` `MENU_JS`): it closes the top menu on Esc
+and on a click outside, as 3adao.org does. Every page and the menu work without it.

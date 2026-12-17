@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, relative } from "node:path";
-import { fetchLive, readVendored, navCore, validNav, loadNav, menuPairs, absHref } from "../site.mjs";
+import { fetchLive, readVendored, navCore, validNav, loadNav, menuPairs, absHref, anchorsIn } from "../site.mjs";
 
 const ROOT = join(dirname(new URL(import.meta.url).pathname), "..");
 const CONTENT = join(ROOT, "content");
@@ -80,6 +80,38 @@ test("the rendered top menu carries exactly the nav's labels and hrefs, on every
   }
 });
 
+// R4 (A7 "nav.json equals the rendered menu on all three sites"): every part of the header, in order, on every page.
+test("R4: the header equals nav.json: panels and links, the right side, the phone sheet", async () => {
+  const { nav } = await loadNav();
+  const n = navCore(nav);
+  const items = n.groups.flatMap((g) => g.items.map((i) => [i.label + (i.line || ""), absHref(i.href)]));
+  const plain = n.links.filter((l) => !/swap/i.test(l.label)).map((l) => [l.label, absHref(l.href)]);
+  const swap = n.links.find((l) => /swap/i.test(l.label));
+  const cta = [n.cta.label, absHref(n.cta.href)];
+  for (const f of walk(DIST, ".html")) {
+    const html = readFileSync(f, "utf8");
+    const at = relative(DIST, f);
+    assert.deepEqual(anchorsIn(html, '<nav aria-label="Site" class="nd">', "</nav>"), [...items, ...plain], `${at}: desktop`);
+    assert.deepEqual(anchorsIn(html, '<div class="nr">', '<details class="nav-menu">'), [[swap.label, absHref(swap.href)], cta, ["", cta[1]]], `${at}: right side`);
+    assert.deepEqual(anchorsIn(html, '<nav aria-label="Site menu" class="sheet">', "</nav>"), [...items, ...plain, cta], `${at}: phone sheet`);
+    const summaries = [...html.matchAll(/<details class="ng[^"]*"><summary>([^<]*)/g)].map((m) => m[1]);
+    assert.deepEqual(summaries, n.groups.map((g) => g.label), `${at}: panel titles`);
+    const heads = [...html.matchAll(/<div class="sg"><p>([^<]*)<\/p>/g)].map((m) => m[1]);
+    assert.deepEqual(heads, n.groups.map((g) => g.label), `${at}: sheet groups`);
+    for (const [, href] of [...items, ...plain, cta]) assert.ok(/^https:\/\//.test(href), `${at}: absolute ${href}`);
+  }
+});
+
+test("R4: this site is marked: Tools is the current group, every link to docs.3adao.org is the current page", () => {
+  const page = readFileSync(join(DIST, "index.html"), "utf8");
+  const html = page.slice(page.indexOf('<header class="site-top">'), page.indexOf("</header>"));
+  assert.deepEqual([...html.matchAll(/<details class="ng cur"><summary>([^<]*)/g)].map((m) => m[1]), ["Tools"]);
+  const docsLinks = [...html.matchAll(/<a\b[^>]*href="https:\/\/docs\.3adao\.org\/?"[^>]*>/g)].map((m) => m[0]);
+  assert.equal(docsLinks.length, 4, "Tools item and Docs link, on desktop and in the sheet");
+  for (const a of docsLinks) assert.ok(a.includes('aria-current="page"'), a);
+  assert.equal((html.match(/aria-current="page"/g) || []).length, 4, "nothing else in the header is current");
+});
+
 test("the new sections carry no advice word in our own text", () => {
   for (const p of pages.filter((p) => NEW_SECTIONS.has(p.meta.section))) {
     assert.deepEqual(wordHits(ownText(p.raw), ADVICE), [], p.rel);
@@ -111,10 +143,15 @@ test("sidebar sections are the five, in order, and every protocol page is in the
 });
 
 test("pages are complete without JavaScript and load nothing from another origin", () => {
+  // One script only, same-origin and deferred: /menu.js adds Esc and outside-click closing to the menu (R4). The
+  // menu and every page work without it (<details>). Nothing inline.
+  const ONLY = '<script src="/menu.js" defer></script>';
+  assert.ok(existsSync(join(DIST, "menu.js")), "dist/menu.js");
   for (const f of walk(DIST, ".html")) {
     const html = readFileSync(f, "utf8");
     const at = relative(DIST, f);
-    assert.ok(!/<script/i.test(html), `${at}: script`);
+    assert.equal(html.split(ONLY).length - 1, 1, `${at}: exactly one ${ONLY}`);
+    assert.ok(!/<script/i.test(html.replace(ONLY, "")), `${at}: another script`);
     assert.ok(!/\son[a-z]+=/i.test(html), `${at}: inline handler`);
     assert.ok(!/<link[^>]+rel="stylesheet"/i.test(html), `${at}: external stylesheet`);
     assert.ok(!/url\(["']?https?:/i.test(html), `${at}: remote url() in CSS`);

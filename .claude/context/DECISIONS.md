@@ -48,5 +48,17 @@ every nav href against `https://3adao.org/` (`absHref`), and `npm test` asserts 
 and equals the resolved nav href. The vendored `nav.json` is a verbatim copy of the live file. _Source: PR
 loom/docs-r1-links._
 
+### D-007 · The header is 3adao.org's shared menu, markup and behaviour; one same-origin script, /menu.js
+R4 of SPEC-UIUX-5 §2 (3adao-marketing, nuntius e3790ab9; Michal's mission, Optima Slack C0CCZ1VBHN0 1797337727.036419).
+`site.mjs` `renderHeader` now follows 3adao.org's `navHtml` (3adao-landing lib/layout.ts) and the version-1 contract
+(landing PR #85): the panels, then nav.json's `links` (Docs) and the `Swap ↗` ghost button from `links` (no longer
+hard-coded), the call to action, the agent icon and the burger sheet; the same 64 px mark (byte-identical to
+3adao.org's `/logo-mark-64.png`, static here). Tools is the current group and every docs.3adao.org link is
+`aria-current="page"`, the rule the swap uses for Swap inside Assets. **Amends D-005's "no JavaScript":** pages and
+the menu still work without it (`<details>`), and `/menu.js`, one deferred same-origin file, adds what 3adao.org's
+script adds: Esc closes and returns focus, a click outside closes, one panel at a time. `npm test` allows exactly
+that one script tag and nothing inline, and compares every header part with nav.json on every page. _Source: PR
+loom/docs-r4-menu._
+
 ---
 _Add new decisions above this line. One decision, the why, and a source each._

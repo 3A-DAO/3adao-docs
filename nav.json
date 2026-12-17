@@ -3,84 +3,97 @@
  "groups": [
   {
    "label": "Read",
-   "href": "/read",
+   "href": "https://3adao.org/read",
    "items": [
     {
      "label": "Market check",
-     "href": "/read",
-     "line": "The 7 warning signs, each calm, on watch or warning"
+     "href": "https://3adao.org/read",
+     "line": "The 7 warning signs, each calm, on watch or warning",
+     "external": false
     },
     {
      "label": "Macro",
-     "href": "/macro",
-     "line": "Government, Fed and credit flows"
+     "href": "https://3adao.org/macro",
+     "line": "Government, Fed and credit flows",
+     "external": false
     },
     {
      "label": "On-chain",
-     "href": "/onchain",
-     "line": "Stablecoins on 4 chains, how fast they move, LP wallets"
+     "href": "https://3adao.org/onchain",
+     "line": "Stablecoins on 4 chains, how fast they move, LP wallets",
+     "external": false
     },
     {
      "label": "Attention",
-     "href": "/attention",
-     "line": "Where attention is, by theme"
+     "href": "https://3adao.org/attention",
+     "line": "Where attention is, by theme",
+     "external": false
     }
    ]
   },
   {
    "label": "Assets",
-   "href": "/assets",
+   "href": "https://3adao.org/assets",
    "items": [
     {
      "label": "Overview",
-     "href": "/assets",
-     "line": "Every asset by yield and size"
+     "href": "https://3adao.org/assets",
+     "line": "Every asset by yield and size",
+     "external": false
     },
     {
      "label": "Tokens",
-     "href": "/tokens",
-     "line": "Where a token's value comes from"
+     "href": "https://3adao.org/tokens",
+     "line": "Where a token's value comes from",
+     "external": false
     },
     {
      "label": "Yield",
-     "href": "/yield",
-     "line": "Lending markets, 28-day yield read on-chain"
+     "href": "https://3adao.org/yield",
+     "line": "Lending markets, 28-day yield read on-chain",
+     "external": false
     },
     {
      "label": "Real-world assets",
-     "href": "/rwa",
-     "line": "Tokens backed by loans, funds or treasury bills"
+     "href": "https://3adao.org/rwa",
+     "line": "Tokens backed by loans, funds or treasury bills",
+     "external": false
     },
     {
      "label": "Strategies",
-     "href": "/strategies",
-     "line": "Tokens whose value tracks a managed strategy"
+     "href": "https://3adao.org/strategies",
+     "line": "Tokens whose value tracks a managed strategy",
+     "external": false
     },
     {
      "label": "Swap ↗",
      "href": "https://swap.3adao.org/",
-     "line": "Strategy tokens, bought from your own wallet"
+     "line": "Strategy tokens, bought from your own wallet",
+     "external": true
     }
    ]
   },
   {
    "label": "Tools",
-   "href": "/tools",
+   "href": "https://3adao.org/tools",
    "items": [
     {
      "label": "Agent tools",
-     "href": "/tools",
-     "line": "Who decides the trade, who holds the keys"
+     "href": "https://3adao.org/tools",
+     "line": "Who decides the trade, who holds the keys",
+     "external": false
     },
     {
      "label": "Connect your agent",
-     "href": "/agents",
-     "line": "The 3A DAO MCP server, in 3 steps"
+     "href": "https://3adao.org/agents",
+     "line": "The 3A DAO MCP server, in 3 steps",
+     "external": false
     },
     {
      "label": "Docs ↗",
      "href": "https://docs.3adao.org/",
-     "line": "Methods, data files, MCP reference"
+     "line": "Methods, data files, MCP reference",
+     "external": true
     }
    ]
   }

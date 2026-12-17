@@ -1,12 +1,12 @@
 ---
 title: MCP tools reference
 nav: MCP tools reference
-description: The 13 read-only tools of the 3A DAO MCP server at https://3adao.org/mcp, what each takes and what each returns.
+description: The 15 read-only tools of the 3A DAO MCP server at https://3adao.org/mcp, what each takes and what each returns.
 section: For agents
 order: 31
 ---
 
-The server at `https://3adao.org/mcp` has 13 tools. All are read-only (`readOnlyHint: true`, `destructiveHint: false`) and none takes a key. This page follows the server's own `tools/list` answer of 16 December 2026, read after `get_assets` was added; that answer is the authority, and an agent should read it at connect time.
+The server at `https://3adao.org/mcp` has 15 tools. All are read-only (`readOnlyHint: true`, `destructiveHint: false`) and none takes a key. This page follows the server's own `tools/list` answer of 16 December 2026, read after `get_assets` was added; that answer is the authority, and an agent should read it at connect time.
 
 ```bash
 curl -s -X POST https://3adao.org/mcp \
@@ -24,6 +24,8 @@ curl -s -X POST https://3adao.org/mcp \
 | `get_macro` | none | The macro view: each chart with its reading rule, source, dates and points | [/data/macro.json](https://3adao.org/data/macro.json) |
 | `get_attention` | `theme` (optional) | Attention by theme, each signal with its reading and percentile | [/data/attention.json](https://3adao.org/data/attention.json) |
 | `get_assets` | `lane` (optional) | Every asset placed by its 28-day growth and size, and the ones not placed with the reason | [/data/assets.json](https://3adao.org/data/assets.json) |
+| `get_yields` | none | The 28-day on-chain yield of every lending market on Ethereum and Arbitrum, with its size, and the markets left out with the reason | [/data/yields.json](https://3adao.org/data/yields.json) |
+| `get_daily_history` | `key` (required) | The daily history of one /rwa or /strategies row, or one /yield market, every point raw and re-checkable | `/data/daily/values.json` and `/data/daily/yields.json` |
 | `search_tokens` | `query` and field filters (all optional) | The token cards on the list, sorted by name | [/data/tokens.json](https://3adao.org/data/tokens.json) |
 | `get_token` | `symbol` (required) | One token card with every quote | `/data/tokens/{symbol}.json` |
 | `get_vault_card` | `slug` (optional) | One protocol or vault audit card, or the list of slugs | `/data/vaults/{slug}.json` |
@@ -69,6 +71,10 @@ The [/assets](https://3adao.org/assets) data: every asset the site reads (lendin
 | --- | --- | --- | --- |
 | `lane` | string | no | One lane, for example `Treasury bills` |
 
+### `get_yields`
+
+The [/yield](https://3adao.org/yield) data, the same document as [/data/yields.json](https://3adao.org/data/yields.json): one row per lending market on Ethereum and Arbitrum (an Aave reserve, a Morpho Blue market or a MetaMorpho vault), each with its 28-day on-chain yield per year, compounded, its size in US dollars, the contract and call, both blocks and the raw values, plus the markets left out and why. The day-by-day history of one market is `get_daily_history` with its card id. Past values only, not a forecast. No inputs.
+
 ### `search_tokens`
 
 The token cards on the [/tokens](https://3adao.org/tokens) list, optionally filtered. Sorted by name; no prices and no ranking by return. Each field value is 3A DAO's reading of the issuer's quotes; call `get_token` for the quotes.
@@ -110,6 +116,14 @@ The [/rwa](https://3adao.org/rwa) data: tokens that hold loans, funds, treasury 
 ### `get_strategies`
 
 The [/strategies](https://3adao.org/strategies) data: tokens whose value follows an actively managed trading strategy, one row per token and chain, with the same fields as `get_rwa`; size is given where the token can be priced. No inputs.
+
+### `get_daily_history`
+
+Daily history of one [/rwa](https://3adao.org/rwa) or [/strategies](https://3adao.org/strategies) row (key `<SYMBOL>|<chain>`, for example `USDY|ethereum`) or one [/yield](https://3adao.org/yield) market (its card id, for example `m-ethereum-aave-v3-core-usdc`). Each point is raw and re-checkable: `[date, block, raw]` (value = raw / 10^scale_pow10), `[date, block, num, den]` for a yield index, or `[date, value]` for a price posted off-chain by its operator; the node is named per chain. A day with no point is a gap, never filled. The same data as `/data/daily/values.json` and `/data/daily/yields.json`. Past values only, not a forecast.
+
+| Input | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `key` | string | yes | Row key `<SYMBOL>\|<chain>` or /yield card id |
 
 ## Tools
 

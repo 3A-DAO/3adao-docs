@@ -23,7 +23,7 @@ Nothing here is financial advice. Tokens can lose value, and on-chain transactio
 The same data is served to agents by a read-only MCP server at `https://3adao.org/mcp`: no key, no account, no write tool.
 
 1. [Connect your agent](/agents/connect): the address, and the setup for Claude, Claude Code, ChatGPT, Cursor and VS Code.
-2. [MCP tools reference](/agents/tools): the 13 tools, what each takes and what it returns.
+2. [MCP tools reference](/agents/tools): the 15 tools, what each takes and what it returns.
 3. [Data files](/agents/data-files): the JSON files, feeds and the `llms.txt` behind every page.
 4. [How to cite](/agents/cite): which fields to quote with a number so that a reader can check it.
 

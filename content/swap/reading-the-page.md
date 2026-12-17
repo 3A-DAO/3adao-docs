@@ -7,18 +7,22 @@ order: 15
 
 Every number on the page is derived from live data. The page shows when it was measured. A successful response is not a promise that a number is current, so check the timestamps.
 
-## The charts: "All tokens · pool price against the Optima app price"
+## The token list and the chart
 
-The left of the page shows one chart for every token on sale, each titled with the token and its strategy name. Click a chart to select that token in the swap panel. The selected chart is marked "In the swap", and the others read "Buy" with the token's name. On a phone the swap panel sits above the charts, and picking a chart scrolls back to it.
+The page lists the tokens in two sections, "Strategies" and "AI stock baskets". Each token is one row: its name and strategy name, "in pool" with the dollar value the pool holds, the app price and the pool price, and a chart of the last 24 hours. Click a row to select that token in the swap panel. The selected row reads "In the swap", and the others read "Buy". On a phone the swap panel sits above the list, the 24-hour charts are left out, and picking a row scrolls back to the panel.
+
+The token you select gets a full chart under the list, titled with the token and its strategy name.
 
 - One line is the **pool price**, what the Uniswap pool charges. The pool line is stepped, because a pool price only changes when someone trades.
-- The other line is the **app price**, the price per token in the Optima app. The note above the charts says: "app price is the price per token in the Optima app". It is not the NAV, which is the strategy's total value (see below).
-- The gap between the lines is how far the pool sits from the Optima app price. The readout above each chart shows "pool", "app price" and the gap for the point you hover over, or the latest one.
-- One set of buttons above the list sets the time range for every chart at once: 24H, 1W, 1M, 3M and ALL, so the charts stay comparable.
-- Each chart's caption says what is drawn, for example "126 drawn of 289 readings". Long periods are thinned, but every drawn point is a real reading and the highs and lows are kept.
+- The other line is the **app price**, the price per token in the Optima app. The note under the chart says the app price "is the price per token in the Optima app". It is not the NAV, which is the strategy's total value (see below).
+- The gap between the lines is how far the pool sits from the Optima app price. The readout above the chart shows "pool", "app price" and the gap for the point you hover over, or the latest one.
+- The buttons above the chart set its time range: 24H, 1W, 1M, 3M and ALL.
+- The chart's caption says what is drawn, for example "126 drawn of 289 readings". Long periods are thinned, but every drawn point is a real reading and the highs and lows are kept.
 - If the pool did not trade, the page says "The pool price is flat because the pool has not traded in this window."
 - A history that is short stays short. The page says "nothing is back-filled".
-- A chart point shows the Optima app price at the moment a trade was seen, so, as the note under the list says, "a line can sit a little apart from the current figures below".
+- The app price line starts at each token's first live price. When the range reaches back further, a note under the chart says so, for example "The app price is shown from 2026-10-17, its first live price. Before that the issuer's history is a backtest, which this page does not show."
+- The app price line is the Optima app's own price history, so, as the page says, "it can sit a little apart from the current figures below".
+- Every chart carries "Past values only, not a forecast."
 
 ## "Pool depth"
 

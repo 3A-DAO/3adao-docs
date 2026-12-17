@@ -6,7 +6,7 @@ section: Swap
 order: 10
 ---
 
-[swap.3adao.org](https://swap.3adao.org) is a web page where you can buy "OPS" tokens: OPSBTC, OPSSOL, OPLAI and OPSAI at the time of writing. You can also sell them back. It does not run an exchange of its own. It builds the trade, shows you the numbers, and asks your wallet to sign.
+[swap.3adao.org](https://swap.3adao.org) is a web page where you can buy "OPS" tokens: OPSBTC, OPSXRP, OPSSOL, OPLAI and OPSAI at the time of writing. You can also sell them back. It does not run an exchange of its own. It builds the trade, shows you the numbers, and asks your wallet to sign.
 
 3A DAO's own footer says it plainly: "This website is provided for convenience only." The trade itself is made with someone else. Read [Risks and fees](/swap/risks-and-fees) before you put money in.
 
@@ -16,14 +16,17 @@ The tokens are not all the same kind of product, and two of them move in opposit
 
 The swap page describes OPS tokens like this: they "track Optima's trading strategies and rule-based baskets". The single-asset ones check their market-risk indicators daily and can go short, and the AI baskets rebalance monthly. For both, and for the issuer, the page points to Optima Financial's own [llms.txt](https://optima.financial/llms.txt), which describes those rules and names Optima Financial UG (haftungsbeschränkt) in Berlin as the issuer.
 
-### Single-asset strategies: OPSBTC and OPSSOL
+### Single-asset strategies: OPSBTC, OPSXRP and OPSSOL
+
+The page lists these under "Strategies": "Long-short momentum strategies, one asset each."
 
 - **OPSBTC** follows a Bitcoin strategy. The page names it "Enhanced BTC Long Short Momentum", as Optima's own portfolio page does.
+- **OPSXRP** follows an XRP strategy. The page names it "Enhanced XRP Long Short Momentum".
 - **OPSSOL** follows a Solana strategy. The page names it "Enhanced SOL Long Short Momentum".
 
 ### AI stock baskets: OPLAI and OPSAI
 
-These are not single-asset strategies. Each is a rule-based basket of AI infrastructure stocks, built from equity perpetuals listed on Hyperliquid, and the page says the hyperscalers are deliberately left out.
+The page lists these under "AI stock baskets". These are not single-asset strategies. Each is a rule-based basket of AI infrastructure stocks, built from equity perpetuals listed on Hyperliquid, and the page says the hyperscalers are deliberately left out.
 
 - **OPLAI** moves with the basket. When these stocks rise the token rises, and when they fall it falls. It does not rotate to shorts. The page names it "Optima AI Stocks Bull".
 - **OPSAI** moves against the basket. "It gains when these stocks fall and loses when they rise, though not one-for-one, so a rally in AI stocks is a loss here." The page adds that its exposure "is set by the strategy and can change". The page names it "Optima AI Stocks Bear".
@@ -34,7 +37,7 @@ Neither token should be read as moving one-for-one with the basket. A move can b
 
 For OPLAI and OPSAI the page does not state an ISIN, a custodian or a start date. For OPSSOL it gives no ISIN code or start date, though its pitch calls the token "a security with an ISIN" and says "Optima Financial's llms.txt says that deposits and withdrawals go through BitGo wallets." For all three, the page sends you to optima.financial for the terms.
 
-The page lists the tokens whose pool can currently fill a buy. A token whose pool is empty is hidden. A token the page has no description for gets a box that says "This page does not yet carry a description of" that token, with a link to the issuer.
+The page lists the tokens whose pool can currently fill a buy. A token whose pool is empty is hidden. A strategy token with no pool at all is listed in its section with one line that says so, for example "OPSETH: no pool on Arbitrum, so it can't be bought here." A token the page has no description for gets a box that says "This page does not yet carry a description of" that token, with a link to the issuer.
 
 The claims about backing, custody and the prospectus come from the issuer. The page puts them under "What backs it" and "Important disclosures". It scopes the reserves: "A live proof of reserve covers Optima's Hyperliquid accounts; KuCoin holdings are not included, and the issuer's terms name no collateral agreement." And it adds: "Custody, reserve and net asset value statements describe how the product is structured. They are not a guarantee of price or return." Treat them the same way. Read the issuer's own documents on [optima.financial](https://optima.financial) before you rely on them.
 
@@ -63,7 +66,7 @@ Two prices matter, and they are not the same number.
 
 Neither of these is the NAV. NAV is the net asset value of the whole strategy behind the token, a total in dollars, not a price per token. The page shows it as "Strategy value" in the same box.
 
-Each token has its own chart, under the heading "All tokens · pool price against the Optima app price". One line is the pool price and the other is the Optima app price. The gap between them is how far the pool sits from the app's price. The page says an arbitrage bot trades against any gap to pull the pool back toward the Optima app price. It also says the pool price is not guaranteed to equal the Optima app price, and that a gap is no guarantee of the price you can get when you sell.
+Each token's row in the list shows both prices and a chart of the last 24 hours, and the token you select gets a full chart under the list. On every chart one line is the pool price and the other is the Optima app price. The gap between them is how far the pool sits from the app's price. The page says an arbitrage bot trades against any gap to pull the pool back toward the Optima app price. It also says the pool price is not guaranteed to equal the Optima app price, and that a gap is no guarantee of the price you can get when you sell.
 
 If you want to buy at the Optima app price rather than at the pool price, the page points to the Optima app at optima.financial. The page says that route is for KYC-verified users and is not available on the swap. See [Reading the page](/swap/reading-the-page) for every number on screen.
 

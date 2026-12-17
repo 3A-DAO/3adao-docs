@@ -12,7 +12,7 @@ The Assets area answers two questions: where does a token's value come from, and
 | --- | --- | --- | --- |
 | [Assets overview](https://3adao.org/assets) | Every asset read, placed by its 28-day growth and its size | [/data/assets.json](https://3adao.org/data/assets.json) | `get_assets` |
 | [Tokens](https://3adao.org/tokens) | Token cards: where each token's value comes from, in its issuer's own words | [/data/tokens.json](https://3adao.org/data/tokens.json) | `search_tokens`, `get_token` |
-| [Yield](https://3adao.org/yield) | Lending markets and vaults: the 28-day on-chain yield, and audit cards on who controls each | [/data/vaults.json](https://3adao.org/data/vaults.json) | `get_vault_card` |
+| [Yield](https://3adao.org/yield) | Lending markets and vaults: the 28-day on-chain yield, and audit cards on who controls each | [/data/vaults.json](https://3adao.org/data/vaults.json), [/data/yields.json](https://3adao.org/data/yields.json) | `get_vault_card`, `get_yields` |
 | [Real-world assets](https://3adao.org/rwa) | Tokens that hold loans, funds, treasury bills or shares off-chain | [/data/rwa.json](https://3adao.org/data/rwa.json) | `get_rwa` |
 | [Strategies](https://3adao.org/strategies) | Tokens whose value follows an actively managed trading strategy | [/data/strategies.json](https://3adao.org/data/strategies.json) | `get_strategies` |
 | [Swap ↗](https://swap.3adao.org) | The OPS swap: strategy tokens from your own wallet | [swap.3adao.org/llms.txt](https://swap.3adao.org/llms.txt) | the swap's own MCP server, see [For agents](/swap/for-agents) |

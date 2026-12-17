@@ -20,6 +20,8 @@ Every page of 3adao.org with numbers on it has a JSON copy. All JSON has CORS op
 | [/data/assets.json](https://3adao.org/data/assets.json) | Every asset placed by its 28-day growth and size: `assets[]` (lane, name, chain, `x_pct`, `usd`, method, both blocks and times, `source_page`), `lanes[]`, `not_placed[]` with the reason |
 | [/data/tokens.json](https://3adao.org/data/tokens.json) and `/data/tokens/{symbol}.json` | Token cards, with supply now, 28 days and 1 year before, read on-chain |
 | [/data/vaults.json](https://3adao.org/data/vaults.json) and `/data/vaults/{slug}.json` | Protocol and vault audit cards, with `contract_reads[]` (chain, contract, method, function, block, raw, decoded) |
+| [/data/yields.json](https://3adao.org/data/yields.json) | The /yield lending markets: `rows` with the 28-day on-chain yield per year, size in US dollars, contract, call, both blocks and raw values, and the markets left out with the reason |
+| `/data/daily/{doc}.json` ([values](https://3adao.org/data/daily/values.json), [yields](https://3adao.org/data/daily/yields.json)) | The daily history of the /rwa, /strategies and /yield rows: raw, re-checkable points per row key or card id; a day with no point is a gap |
 | [/data/rwa.json](https://3adao.org/data/rwa.json) | Real-world-asset tokens, one row per token and chain, with raw values, contract, call and block |
 | [/data/strategies.json](https://3adao.org/data/strategies.json) | Strategy tokens, the same fields |
 | [/data/agent-tools.json](https://3adao.org/data/agent-tools.json) and `/data/agent-tools/{slug}.json` | Agent-tool cards: who decides, who holds the keys, what limits apply, where enforced |
